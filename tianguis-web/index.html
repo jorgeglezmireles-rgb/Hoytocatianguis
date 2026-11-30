@@ -307,6 +307,15 @@
     .dir-item h4 { margin: 2px 0 0; font-size: 15px; }
     .dir-item p { margin: 0; font-size: 13px; color: var(--tinta-suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .dir-item .min0 { min-width: 0; }
+    .dir-item mark { background: rgba(217,155,38,.38); color: inherit; border-radius: 3px; padding: 0 1px; }
+    .dir-sec { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-suave); padding: 6px 2px 0; }
+    .dir-ayuda { font-size: 13px; color: var(--tinta-suave); padding: 2px 2px 4px; }
+    .dir-ayuda button { margin: 4px 4px 0 0; }
+    .buscar-pill { flex: none; height: 36px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px 0 11px; border-radius: 999px;
+      border: 1.5px solid var(--tinta); background: #fff; color: var(--tinta); font-size: 13px; font-weight: 800; cursor: pointer; }
+    .buscar-pill:hover { border-color: var(--barro); }
+    /* Se queda fija a la izquierda aunque la fila de días se desplace hasta el día marcado */
+    @media (max-width: 1023px) { .buscar-pill { position: sticky; left: 0; z-index: 2; box-shadow: -14px 0 0 0 #FBF7F0, 8px 0 8px -2px rgba(251,247,240,.96); } }
     .modal-wrap { align-items: flex-start; justify-content: center; padding: max(16px, 6dvh) 16px 16px; }
     .modal { width: 100%; max-width: 460px; max-height: 92dvh; overflow-y: auto; background: var(--papel); border: 1px solid var(--borde); border-radius: 18px; padding: 18px; box-shadow: var(--sombra); display: flex; flex-direction: column; gap: 12px; }
     .modal h3 { margin: 0; font-size: 20px; }
@@ -416,6 +425,9 @@
       </button>
     </div>
     <div class="days no-scrollbar">
+      <button type="button" class="buscar-pill" id="btnBuscar" aria-label="Buscar tianguis por nombre, colonia, calle o día">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Busca tu tianguis
+      </button>
       <label for="alcaldiaSelect" class="sr-only">Filtrar por alcaldía</label>
       <select id="alcaldiaSelect" class="select"><option value="TODAS">Todas las alcaldías</option></select>
       <div id="dayFilterBar" role="group" aria-label="Filtrar por día" style="display:flex;gap:6px"></div>
@@ -496,7 +508,7 @@
       </div>
       <div style="padding:12px;border-bottom:1px solid var(--borde-suave)">
         <label for="searchInput" class="sr-only">Buscar tianguis</label>
-        <input id="searchInput" class="input" type="search" placeholder="Buscar colonia, calle o alcaldía…" autocomplete="off" />
+        <input id="searchInput" class="input" type="search" placeholder="Nombre, colonia, calle, alcaldía o día…" enterkeyhint="search" autocomplete="off" />
       </div>
       <ul class="dir-list" id="directoryList"></ul>
       <div class="drawer-foot"><button type="button" class="link-btn" data-action="reportar">¿No encuentras tu tianguis? Repórtalo aquí</button></div>
@@ -749,7 +761,7 @@
         <button class="btn btn-suave" type="button" data-action="reportar">📍 Reportar un tianguis</button>
         <button class="btn btn-primario" type="button" data-close="modalAcerca">🗺️ Ir al mapa</button>
       </div>
-      <p class="small muted" id="versionSitio" style="margin:0;text-align:center">Versión 2.19 · noviembre 2026</p>
+      <p class="small muted" id="versionSitio" style="margin:0;text-align:center">Versión 2.20 · diciembre 2026</p>
     </div>
   </div>
 
@@ -2258,26 +2270,153 @@
 
   /* ---------- Directorio ---------- */
   let searchTimer;
-  function renderDirectory() {
-    const q = fold($('searchInput').value.trim());
-    const terms = q.split(/\s+/).filter(Boolean);
-    const all = filteredRecs().filter(r => terms.every(t => r.search.includes(t)));
-    if (state.near) all.sort((a, b) => distKm(state.near, a.sede) - distKm(state.near, b.sede));
-    const LIMIT = 150;
-    $('dirSub').textContent = `${fmt(all.length)} tianguis con los filtros actuales`;
-    $('directoryList').innerHTML = all.slice(0, LIMIT).map(r => {
-      const hex = dayColor(r);
-      return `<li><button type="button" class="dir-item" data-rec="${escapeHtml(r.id)}">
+  // Búsqueda (2.20). Normaliza igual el texto de los tianguis y lo que escribe la persona:
+  // sin acentos ni puntos, abreviaturas a una sola forma y sin palabras de relleno.
+  const BUS_SIN = new Set(['DE', 'DEL', 'LA', 'LAS', 'LOS', 'EL', 'Y', 'EN', 'A', 'AL', 'E', 'ENTRE', 'ESQ', 'CALLE', 'COL', 'TIANGUIS', 'ALCALDIA', 'HABITACIONAL', 'POR', 'CERCA']);
+  const BUS_EQ = { AVENIDA: 'AV', AVE: 'AV', CALZADA: 'CALZ', CERRADA: 'CDA', PROLONGACION: 'PROL', SECCION: 'SECC', DOCTOR: 'DR', ESQUINA: 'ESQ',
+    COLONIA: 'COL', STA: 'SANTA', STO: 'SANTO', SN: 'SAN', UNIDAD: 'UH', GRAL: 'GENERAL', PRIV: 'PRIVADA', AMPLIACION: 'AMPL', PUEBLO: 'PBLO' };
+  const BUS_ALIAS = { GAM: ['GUSTAVO', 'MADERO'], BJ: ['BENITO', 'JUAREZ'], MH: ['MIGUEL', 'HIDALGO'], VC: ['VENUSTIANO', 'CARRANZA'], CUAJIMALPA: ['CUAJIMALPA'], MAC: ['MAGDALENA', 'CONTRERAS'] };
+  const BUS_DIA = { LUNES: 0, MARTES: 1, MIERCOLES: 2, JUEVES: 3, VIERNES: 4, SABADO: 5, DOMINGO: 6 };
+  const busTokens = s => fold(s).replace(/\./g, '').replace(/[^A-Z0-9Ñ]+/g, ' ').split(' ')
+    .map(w => BUS_EQ[w] || w).filter(w => w && !BUS_SIN.has(w));
+  const recTokens = rec => {
+    if (rec._tkSrc !== rec.search) { rec._tkSrc = rec.search; rec._tk = new Set(busTokens(rec.search)); }
+    return rec._tk;
+  };
+  // ¿Cuánto se parece lo escrito al inicio de una palabra? (2 = igual, 1.5 = empieza así, 0.6 = error de dedo, 0 = nada)
+  function busParecido(t, w) {
+    if (w === t) return 2;
+    if (w.startsWith(t)) return t.length >= 2 ? 1.5 : 0;
+    if (t.length < 4) return 0;
+    const tope = t.length >= 7 ? 2 : 1;
+    for (const n of [t.length, t.length - 1, t.length + 1]) {
+      if (n < 3 || n > w.length) continue;
+      if (busDist(t, w.slice(0, n), tope) <= tope) return 0.6;
+    }
+    return 0;
+  }
+  function busDist(a, b, tope) {   // Levenshtein con letras volteadas (Damerau), corta en cuanto pasa el tope
+    let p2 = null, p1 = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]; let min = i;
+      for (let j = 1; j <= b.length; j++) {
+        let v = Math.min(p1[j] + 1, cur[j - 1] + 1, p1[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (p2 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, p2[j - 2] + 1);
+        cur[j] = v; if (v < min) min = v;
+      }
+      if (min > tope) return tope + 1;
+      p2 = p1; p1 = cur;
+    }
+    return p1[b.length];
+  }
+  function buscarTianguis(texto) {
+    const hoy = (new Date().getDay() + 6) % 7;
+    let crudos = fold(texto).replace(/\./g, '').replace(/[^A-Z0-9Ñ]+/g, ' ').split(' ').filter(Boolean);
+    const dias = new Set(), terms = [];
+    crudos.forEach((w, k) => {
+      if (w === 'HOY') { dias.add(hoy); return; }
+      if (w === 'MANANA') { dias.add((hoy + 1) % 7); return; }
+      if (BUS_ALIAS[w]) { terms.push(...BUS_ALIAS[w].map(t => ({ t, dia: -1 }))); return; }
+      const t = BUS_EQ[w] || w;
+      if (BUS_SIN.has(t)) return;
+      // Un día ("domingo") filtra por día, salvo cuando es parte de un nombre: Santo Domingo, San Lunes…
+      const previa = BUS_EQ[crudos[k - 1]] || crudos[k - 1];
+      if (t in BUS_DIA && !['SANTO', 'SAN', 'SANTA'].includes(previa)) { dias.add(BUS_DIA[t]); return; }
+      terms.push({ t, dia: -1 });
+    });
+    const palabras = terms, extraDia = [];
+    const vocab = new Map();
+    RECS.forEach(r => { if (!r.cerrado) recTokens(r).forEach(w => vocab.set(w, 0)); });
+    const mapas = palabras.concat(extraDia).map(x => {
+      const m = new Map();
+      vocab.forEach((_, w) => { const s = busParecido(x.t, w); if (s) m.set(w, s); });
+      return { ...x, m };
+    });
+    const hits = [];
+    const marcas = new Set();
+    for (const r of RECS) {
+      if (r.cerrado) continue;
+      if (dias.size && ![...dias].some(d => r.mask & (1 << d))) continue;
+      const tk = recTokens(r); let score = 0, ok = true;
+      for (const x of mapas) {
+        let best = 0;
+        tk.forEach(w => { const s = x.m.get(w); if (s > best) best = s; });
+        if (!best && x.dia >= 0 && (r.mask & (1 << x.dia))) best = 1;
+        if (!best) { ok = false; break; }
+        score += best;
+      }
+      if (!ok) continue;
+      if (fold(r.nombre).includes(fold(texto.trim()))) score += 1;
+      hits.push({ r, score });
+    }
+    mapas.forEach(x => x.m.forEach((s, w) => marcas.add(w)));
+    return { hits, marcas, dias, hayTexto: terms.length > 0 || dias.size > 0 };
+  }
+  function busResaltar(txt, marcas) {
+    if (!marcas || !marcas.size) return escapeHtml(txt);
+    return String(txt || '').split(/(\s+|[,()/-])/).map(p => {
+      const tk = busTokens(p);
+      return tk.length && tk.some(w => marcas.has(w)) ? `<mark>${escapeHtml(p)}</mark>` : escapeHtml(p);
+    }).join('');
+  }
+  const hayFiltros = (sinDia) => (!sinDia && state.day >= 0) || state.alc !== 'TODAS' || !!state.near || state.conRec;
+  function textoFiltros(sinDia) {
+    const p = [];
+    if (state.day >= 0 && !sinDia) p.push(state.day === (new Date().getDay() + 6) % 7 ? 'hoy' : DAYS[state.day].label.toLowerCase());
+    if (state.near) p.push(`a ${NEAR_KM} km de ti`);
+    if (state.alc !== 'TODAS') p.push(titleCase(state.alc));
+    if (state.conRec) p.push('con recomendaciones');
+    return p.join(' · ');
+  }
+  function dirItem(r, marcas) {
+    const hex = dayColor(r);
+    return `<li><button type="button" class="dir-item" data-rec="${escapeHtml(r.id)}">
         <div class="min0">
           <span class="badge" style="background:${hex};color:${textOn(hex)};font-size:11px">${escapeHtml(diasTexto(r))}</span>
-          <span class="small muted" style="font-weight:700;margin-left:4px">${escapeHtml(titleCase(r.alcaldia))}${state.near ? ' · ' + distKm(state.near, r.sede).toFixed(1).replace('.0', '') + ' km' : ''}</span>
-          <h4>${escapeHtml(r.nombre)}${r.nhz > 0 ? ` <span class="small" style="color:var(--barro-osc)">⭐ ${r.nhz}</span>` : ''}</h4>
-          <p>${escapeHtml(r.ubicacion)}</p>
+          <span class="small muted" style="font-weight:700;margin-left:4px">${busResaltar(titleCase(r.alcaldia), marcas)}${state.near ? ' · ' + distKm(state.near, r.sede).toFixed(1).replace('.0', '') + ' km' : ''}</span>
+          <h4>${busResaltar(r.nombre, marcas)}${r.nhz > 0 ? ` <span class="small" style="color:var(--barro-osc)">⭐ ${r.nhz}</span>` : ''}</h4>
+          <p>${busResaltar(r.ubicacion, marcas)}</p>
+          ${r.colonia && !fold(r.nombre).includes(fold(r.colonia)) ? `<p>Col. ${busResaltar(titleCase(r.colonia), marcas)}</p>` : ''}
         </div>
         <div style="text-align:right;flex:none"><strong>${r.oferentes > 0 ? fmt(r.oferentes) : '—'}</strong><p>puestos</p></div>
       </button></li>`;
-    }).join('') + (all.length > LIMIT ? `<li class="small muted" style="text-align:center;padding:8px">Mostrando ${LIMIT} de ${fmt(all.length)}. Escribe para afinar la búsqueda.</li>` : '')
-      + (!all.length ? `<li class="small muted" style="text-align:center;padding:16px">Sin resultados. Prueba otra colonia o quita filtros.<br><button type="button" class="link-btn" data-action="reportar">¿No está tu tianguis? Repórtalo</button></li>` : '');
+  }
+  function renderDirectory() {
+    const texto = $('searchInput').value;
+    const LIMIT = 150;
+    const reportar = `<button type="button" class="link-btn" data-action="reportar">¿No está tu tianguis? Repórtalo</button>`;
+    const b = texto.trim() ? buscarTianguis(texto) : null;
+    if (!b || !b.hayTexto) {
+      // Sin texto: el directorio de siempre, con los filtros del mapa
+      const all = filteredRecs();
+      if (state.near) all.sort((a, c) => distKm(state.near, a.sede) - distKm(state.near, c.sede));
+      $('dirSub').textContent = hayFiltros() ? `${fmt(all.length)} tianguis · ${textoFiltros()}` : `${fmt(all.length)} tianguis en toda la CDMX`;
+      const ayuda = `<li class="dir-ayuda">Escribe el nombre, la colonia, una calle, la alcaldía o el día. Busca en toda la ciudad aunque tengas filtros.<br>
+        <button type="button" class="chip" data-busca="Tepito">Tepito</button><button type="button" class="chip" data-busca="domingo Coyoacán">domingo Coyoacán</button><button type="button" class="chip" data-busca="av Tláhuac">av Tláhuac</button></li>`;
+      $('directoryList').innerHTML = ayuda + all.slice(0, LIMIT).map(r => dirItem(r)).join('')
+        + (all.length > LIMIT ? `<li class="small muted" style="text-align:center;padding:8px">Mostrando ${LIMIT} de ${fmt(all.length)}. Escribe para encontrar el tuyo.</li>` : '')
+        + (!all.length ? `<li class="small muted" style="text-align:center;padding:16px">No hay tianguis con estos filtros (${escapeHtml(textoFiltros())}).<br>Escribe arriba para buscar en toda la CDMX.</li>` : '');
+      return;
+    }
+    const orden = (a, c) => c.score - a.score || (state.near ? distKm(state.near, a.r.sede) - distKm(state.near, c.r.sede) : 0) || (c.r.oferentes || 0) - (a.r.oferentes || 0);
+    const hits = b.hits.sort(orden);
+    // Si escribiste un día, ese manda sobre el día marcado en el mapa
+    const sinDia = b.dias.size > 0;
+    const filtros = hayFiltros(sinDia);
+    const enFiltros = r => sinDia ? inArea(r) && (!state.conRec || r.nhz > 0) : matches(r);
+    const dentro = filtros ? hits.filter(h => enFiltros(h.r)) : hits;
+    const fuera = filtros ? hits.filter(h => !enFiltros(h.r)) : [];
+    $('dirSub').textContent = hits.length ? `${fmt(hits.length)} ${hits.length === 1 ? 'tianguis encontrado' : 'tianguis encontrados'} en toda la CDMX` : 'Sin resultados';
+    let html = '';
+    if (filtros && dentro.length) html += `<li class="dir-sec">Con tus filtros: ${escapeHtml(textoFiltros(sinDia))}</li>`;
+    html += dentro.slice(0, LIMIT).map(h => dirItem(h.r, b.marcas)).join('');
+    if (fuera.length) {
+      html += `<li class="dir-sec">${dentro.length ? (sinDia ? 'Fuera de tus filtros' : 'Otros días o más lejos') : `Ninguno ${escapeHtml(textoFiltros(sinDia))}. En toda la CDMX:`}</li>`;
+      html += fuera.slice(0, Math.max(30, LIMIT - dentro.length)).map(h => dirItem(h.r, b.marcas)).join('');
+    }
+    if (hits.length > LIMIT) html += `<li class="small muted" style="text-align:center;padding:8px">Hay ${fmt(hits.length)}. Agrega la colonia o el día para afinar.</li>`;
+    if (!hits.length) html = `<li class="small muted" style="text-align:center;padding:16px">No encontré «${escapeHtml(texto.trim())}» en ningún tianguis de la CDMX.<br>Prueba con la colonia o una calle cercana, sin el número.<br>${reportar}</li>`;
+    $('directoryList').innerHTML = html;
   }
 
   /* ---------- Diálogos (Esc, foco) ---------- */
@@ -3405,6 +3544,8 @@
     $('btnCuenta').addEventListener('click', () => openCuenta(cloud.session ? 'menu' : 'login'));
     $('formCuenta').addEventListener('submit', submitCuenta);
     $('btnLista').addEventListener('click', () => { renderDirectory(); openOverlay('listDrawer', '#searchInput'); });
+    $('btnBuscar').addEventListener('click', () => { renderDirectory(); openOverlay('listDrawer', '#searchInput'); });
+    $('directoryList').addEventListener('click', e => { const c = e.target.closest('[data-busca]'); if (!c) return; $('searchInput').value = c.dataset.busca; renderDirectory(); $('searchInput').focus(); });
     $('btnReset').addEventListener('click', goHome);
     $('btnHome').addEventListener('click', e => { e.preventDefault(); goHome(); });
     $('btnCerca').addEventListener('click', () => state.near ? goHome() : locateMe({ auto: false }));
@@ -3431,7 +3572,7 @@
     { t: '¡Bienvenido a Hoy toca tianguis!', d: 'El mapa de los más de 1,300 tianguis de la CDMX. Te enseño lo básico en medio minuto.' },
     { sel: '.days', t: '¿Qué día vas?', d: 'Desliza esta barra para elegir el día: el mapa muestra solo los tianguis que se ponen ese día. También puedes elegir alcaldía o ver solo los ⭐ Recomendados.' },
     { sel: '#btnCerca', t: 'Cerca de ti', d: 'Toca aquí para ver los tianguis de hoy a menos de 5 km de donde estás.' },
-    { sel: '#btnLista', t: 'Busca tu tianguis', d: 'Encuéntralo por colonia, calle o alcaldía, o revisa el directorio completo.' },
+    { sel: '#btnBuscar', t: 'Busca tu tianguis', d: 'Escribe el nombre, la colonia, una calle o el día. Busca en toda la ciudad aunque tengas filtros puestos.' },
     { sel: '#map', t: 'Toca un punto del mapa', d: 'Se abre la ficha del tianguis: horario, calles, cómo llegar, fotos y lo que recomienda la comunidad.', centro: true },
     { sel: '#sheetHeader', t: 'Desliza hacia arriba', d: 'Abajo está lo que hay cerca de ti: los tianguis de hoy, los puestos recomendados y las fotos de la comunidad.' },
     { sel: '#btnRecomendar', t: 'Recomienda un puesto', d: '¿Probaste unos tlacoyos buenísimos? Recomiéndalos para que otros los encuentren, con foto si quieres.' },

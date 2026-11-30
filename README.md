@@ -12,6 +12,14 @@ Cada cambio que llega a `main` se publica automáticamente.
 
 ## Novedades
 
+### 2.20
+La búsqueda ya no confunde (lo que más costó en la prueba cerrada de la app en Google Play).
+- **Barra "Busca tu tianguis"** fija arriba del mapa, en vez de esconder el buscador en el botón de lista.
+- **Busca en toda la CDMX aunque haya filtros.** Primero salen los que cumplen tus filtros (hoy, a 5 km) y luego el resto. Antes, con "cerca de mí" activo, buscar Tepito desde Coyoacán daba "Sin resultados".
+- **Entiende** días ("domingo Coyoacán", "hoy", "mañana"), abreviaturas (av, calz, cda, sta, u.h.), GAM, BJ y MH, acentos y errores de dedo ("tepitto").
+- Resalta lo que coincidió y, si no hay nada, lo explica y ofrece reportar el tianguis.
+- **Licencia:** el código es AGPL-3.0 (`LICENSE`); piezas de terceros y datos en `AVISOS-DE-TERCEROS.md`. El código de la app (Capacitor) queda en `app/`.
+
 ### 2.19
 Mejoras a partir de las métricas de noviembre (Search Console y Cloudflare Web Analytics).
 - **Páginas por colonia** (`/colonia/<alcaldía>/<colonia>/`, 288 páginas): qué días se pone el tianguis de cada colonia, con la semana de un vistazo, horarios, calles y preguntas frecuentes. Juntan las fichas sueltas de un mismo rumbo (Santa Cruz Meyehualco tenía 12). Cada ficha y cada alcaldía enlazan a su colonia.

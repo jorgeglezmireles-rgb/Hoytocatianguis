@@ -1,0 +1,31 @@
+{
+  "name": "hoytocatianguis-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "App de Hoy toca tianguis para Android y iPhone (Capacitor)",
+  "scripts": {
+    "sitio": "node copiar-sitio.mjs",
+    "android": "npx cap sync android && npx cap open android",
+    "ios": "npx cap sync ios && npx cap open ios",
+    "prueba": "node pruebas/prueba-app.cjs && node pruebas/prueba-nativo.cjs"
+  },
+  "dependencies": {
+    "@capacitor-community/speech-recognition": "^7.0.1",
+    "@capacitor/android": "8.6.0",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/browser": "8.0.5",
+    "@capacitor/core": "8.6.0",
+    "@capacitor/geolocation": "8.2.4",
+    "@capacitor/ios": "8.6.0",
+    "@capacitor/local-notifications": "^8.3.1",
+    "@capacitor/network": "8.0.1",
+    "@capacitor/preferences": "8.0.1",
+    "@capgo/capacitor-social-login": "8.7.6",
+    "@supabase/supabase-js": "^2.118.0",
+    "leaflet": "^1.9.4",
+    "pako": "^2.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.0"
+  }
+}
