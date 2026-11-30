@@ -1,0 +1,27 @@
+{
+  "appId": "com.hoytocatianguis.app",
+  "appName": "Hoy toca tianguis",
+  "webDir": "www",
+  "backgroundColor": "#FBF7F0",
+  "android": {
+    "allowMixedContent": false
+  },
+  "ios": {
+    "contentInset": "never"
+  },
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "contain"
+    },
+    "SocialLogin": {
+      "providers": {
+        "google": true,
+        "facebook": false,
+        "apple": true,
+        "twitter": false
+      },
+      "logLevel": 1
+    }
+  }
+}
