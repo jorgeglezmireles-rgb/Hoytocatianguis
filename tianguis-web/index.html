@@ -37,8 +37,8 @@
   <!-- Leaflet servido desde el propio sitio; si falla, respaldo en cdnjs -->
   <link rel="stylesheet" href="static/vendor/leaflet-1.9.4/leaflet.css" />
   <link rel="preload" as="script" href="static/vendor/leaflet-1.9.4/leaflet.js" />
-  <link rel="preload" href="static/datos-2674bb1f9b.js" as="script" />
-  <link rel="preload" href="static/mapa-base-b9050b6f71.bin" as="fetch" type="application/octet-stream" crossorigin="anonymous" />
+  <link rel="preload" href="static/datos-b9d04e0953.js" as="script" />
+  <link rel="preload" href="static/mapa-base-696784af20.bin" as="fetch" type="application/octet-stream" crossorigin="anonymous" />
   <style>
     @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: optional; src: url(static/fuentes/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2'); }
     @font-face { font-family: 'Lilita One'; font-style: normal; font-weight: 400; font-display: swap; src: url(static/fuentes/lilita-one-latin-400-normal.woff2) format('woff2'); }
@@ -446,7 +446,7 @@
       </div>
     </div>
   </main>
-  <script type="application/octet-stream" id="mapData" data-src="static/mapa-base-b9050b6f71.bin"></script>
+  <script type="application/octet-stream" id="mapData" data-src="static/mapa-base-696784af20.bin"></script>
 
   <!-- Guía rápida (solo escritorio ancho): aprovecha el espacio libre a la izquierda del mapa -->
   <aside class="guia" id="guia" hidden aria-labelledby="guiaTitle">
@@ -761,7 +761,7 @@
         <button class="btn btn-suave" type="button" data-action="reportar">📍 Reportar un tianguis</button>
         <button class="btn btn-primario" type="button" data-close="modalAcerca">🗺️ Ir al mapa</button>
       </div>
-      <p class="small muted" id="versionSitio" style="margin:0;text-align:center">Versión 2.20 · diciembre 2026</p>
+      <p class="small muted" id="versionSitio" style="margin:0;text-align:center">Versión 2.21 · diciembre 2026</p>
     </div>
   </div>
 
@@ -958,7 +958,7 @@
   </script>
   <!-- Cuentas y recomendaciones compartidas (Supabase), sin bloquear. Si no carga, el mapa sigue en modo vista previa. -->
   <script async id="supaJs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-  <script src="static/datos-2674bb1f9b.js"></script>
+  <script src="static/datos-b9d04e0953.js"></script>
 <script>
   'use strict';
   /* =========================================================
@@ -1191,7 +1191,8 @@
     BASE.ready = true;
     try { performance.mark('mapa-base-listo'); } catch (e) {}
     // Trazos de tianguis
-    for (const [id, t] of Object.entries(JSON.parse(d.tramos))) {
+    BASE.tramosObj = JSON.parse(d.tramos);
+    for (const [id, t] of Object.entries(BASE.tramosObj)) {
       const rec = REC_BY_ID[id]; if (!rec || rec.trazoCom || rec.sinTrazo) continue;
       rec.lines = t.l; rec.tq = t.q; rec.tn = t.n;
     }
@@ -3032,7 +3033,7 @@
       rec.sede = { i: SEDES.length, lat: d.lat, lng: d.lng, recs: [rec] }; SEDES.push(rec.sede);
       rec.lines = null; rec.tq = null; rec.sinTrazo = true;
     }
-    if (d.ubicacion) { rec.ubicacion = d.ubicacion; if (!(d.lat && d.lng)) { rec.lines = null; rec.tq = null; rec.sinTrazo = true; } }
+    if (d.ubicacion && d.ubicacion !== rec.ubicacion) { rec.ubicacion = d.ubicacion; if (!(d.lat && d.lng)) { rec.lines = null; rec.tq = null; rec.sinTrazo = true; } }
     if (d.nombre) rec.nombre = d.nombre;
     if (d.dias) { rec.mask = d.dias; rec.dias = DAYS.filter((x, i) => rec.mask & (1 << i)); }
     if (d.horario) rec.horario = d.horario;
@@ -3228,6 +3229,7 @@
     rec.nombre = row.nombre || `Tianguis ${titleCase(row.colonia || row.calle)}`;
     rec.search = fold([rec.nombre, rec.alcaldia, rec.colonia, rec.ubicacion, 'comunidad'].join(' '));
     if (trazoValido(row.trazo)) { rec.lines = row.trazo; rec.tq = 'dibujo'; rec.trazoCom = true; }
+    else if (BASE.tramosObj && BASE.tramosObj[id]) { const t = BASE.tramosObj[id]; rec.lines = t.l; rec.tq = t.q; rec.tn = t.n; }
     sede.recs.push(rec); SEDES.push(sede); RECS.push(rec); REC_BY_ID[id] = rec;
     return rec;
   }
