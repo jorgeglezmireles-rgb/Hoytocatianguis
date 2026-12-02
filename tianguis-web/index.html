@@ -402,6 +402,8 @@
     .guardar p { margin: 0; font-size: 13px; color: var(--tinta-suave); }
     .guardar .fila { display: flex; gap: 8px; flex-wrap: wrap; }
     .guardar .btn { height: 36px; font-size: 13px; }
+    .guardar ol { margin: 0; padding-left: 20px; font-size: 13px; color: var(--tinta-suave); display: grid; gap: 4px; }
+    .guardar .ico-share { display: inline-block; vertical-align: -3px; }
     @media (prefers-reduced-motion: reduce) { .guardar { transition: none; } }
     .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); z-index: 1300; background: var(--tinta); color: var(--papel); padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100% - 32px); }
     .toast[data-show="true"] { opacity: 1; transform: translate(-50%, 0); }
@@ -419,6 +421,9 @@
         <p id="subtitle">Datos ADIP + comunidad</p>
       </div>
       </a>
+      <button class="btn btn-suave btn-top" id="btnInstalar" type="button" aria-label="Tener el mapa como app en tu celular" title="Tener el mapa como app" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span class="lbl">Instalar</span>
+      </button>
       <button class="btn btn-suave btn-top" id="btnCuenta" type="button" aria-label="Entrar" title="Entrar" hidden></button>
       <button class="btn btn-primario btn-top" id="btnRecomendar" type="button" aria-label="Recomendar un puesto" title="Recomendar un puesto">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Recomendar</span>
@@ -761,7 +766,7 @@
         <button class="btn btn-suave" type="button" data-action="reportar">📍 Reportar un tianguis</button>
         <button class="btn btn-primario" type="button" data-close="modalAcerca">🗺️ Ir al mapa</button>
       </div>
-      <p class="small muted" id="versionSitio" style="margin:0;text-align:center">Versión 2.21 · diciembre 2026</p>
+      <p class="small muted" id="versionSitio" style="margin:0;text-align:center">Versión 2.22 · diciembre 2026</p>
     </div>
   </div>
 
@@ -3544,6 +3549,8 @@
     });
     $('btnRecomendar').addEventListener('click', openModalHallazgo);
     $('btnCuenta').addEventListener('click', () => openCuenta(cloud.session ? 'menu' : 'login'));
+    $('btnInstalar').addEventListener('click', abrirInstalar);
+    syncBtnInstalar();
     $('formCuenta').addEventListener('submit', submitCuenta);
     $('btnLista').addEventListener('click', () => { renderDirectory(); openOverlay('listDrawer', '#searchInput'); });
     $('btnBuscar').addEventListener('click', () => { renderDirectory(); openOverlay('listDrawer', '#searchInput'); });
@@ -3578,6 +3585,7 @@
     { sel: '#map', t: 'Toca un punto del mapa', d: 'Se abre la ficha del tianguis: horario, calles, cómo llegar, fotos y lo que recomienda la comunidad.', centro: true },
     { sel: '#sheetHeader', t: 'Desliza hacia arriba', d: 'Abajo está lo que hay cerca de ti: los tianguis de hoy, los puestos recomendados y las fotos de la comunidad.' },
     { sel: '#btnRecomendar', t: 'Recomienda un puesto', d: '¿Probaste unos tlacoyos buenísimos? Recomiéndalos para que otros los encuentren, con foto si quieres.' },
+    { sel: '#btnInstalar', t: 'Tenlo como app', d: 'Toca el celular para guardar el mapa en tu pantalla de inicio. Se abre como app, sin descargar nada, en Android y en iPhone.' },
     { sel: '#btnCuenta', t: 'Tu cuenta', d: 'Entra con Google o con tu correo para recomendar, votar y subir fotos. Para ver el mapa no hace falta.' },
     { t: '¡Listo, a tianguear!', d: 'Puedes volver a ver este recorrido cuando quieras en “❓ Cómo usar el mapa”, abajo en el panel.', fin: true }
   ];
@@ -3631,8 +3639,8 @@
      Dentro del navegador de X, Reddit, Instagram o Facebook no se puede instalar: ofrece abrirlo en el navegador.
      No sale en la app, ni en computadora, ni si ya está instalada, ni después de 2 veces o de un "Ahora no". */
   const GUARDAR = { prompt: null, abiertos: 0, visto: false };
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); GUARDAR.prompt = e; });
-  window.addEventListener('appinstalled', () => { guardarEstado({ si: 1 }); cerrarGuardar(); });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); GUARDAR.prompt = e; syncBtnInstalar(); });
+  window.addEventListener('appinstalled', () => { guardarEstado({ si: 1 }); cerrarGuardar(); syncBtnInstalar(); });
   function guardarEstado(mas) {
     let g = {}; try { g = JSON.parse(localStorage.getItem('htt:guardar') || '{}'); } catch (e) {}
     if (mas) { g = { ...g, ...mas }; try { localStorage.setItem('htt:guardar', JSON.stringify(g)); } catch (e) {} }
@@ -3654,6 +3662,11 @@
     GUARDAR.visto = true; guardarEstado({ n: (g.n || 0) + 1 });
     setTimeout(() => {
       if (document.querySelector('[data-open="true"]') || $('webTour')) return;
+      tarjetaGuardar(txt, boton, dentro, android);
+    }, 1200);
+  }
+  function tarjetaGuardar(txt, boton, dentro, android) {
+      if ($('guardarWeb')) $('guardarWeb').remove();
       const el = document.createElement('aside'); el.id = 'guardarWeb'; el.className = 'guardar'; el.setAttribute('aria-label', 'Guardar el mapa en tu pantalla de inicio');
       el.innerHTML = `<h3 class="serif">📌 Ten el mapa a la mano</h3><p>${txt}</p>
         <div class="fila">${boton ? `<button type="button" class="btn btn-primario" data-g="si">${boton}</button>` : ''}<button type="button" class="btn btn-suave" data-g="no">${boton ? 'Ahora no' : 'Entendido'}</button></div>`;
@@ -3666,7 +3679,29 @@
         GUARDAR.prompt = null; cerrarGuardar();
       });
       document.body.appendChild(el); requestAnimationFrame(() => { el.dataset.show = 'true'; });
-    }, 1200);
+  }
+  // Botón de celular (arriba a la derecha): siempre a la mano, mientras no esté instalada
+  const yaInstalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone || window.Capacitor || window.HTTApp || /HoyTocaApp/i.test(navigator.userAgent);
+  function syncBtnInstalar() {
+    const b = $('btnInstalar'); if (!b) return;
+    const cel = /iphone|ipad|ipod|android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+    b.hidden = yaInstalada() || guardarEstado().si || !(cel || GUARDAR.prompt);
+  }
+  async function abrirInstalar() {
+    const ua = navigator.userAgent, ios = /iphone|ipad|ipod/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua)), android = /android/i.test(ua);
+    const dentro = /FBAN|FBAV|Instagram|Twitter|Reddit|Line\/|; wv\)/i.test(ua);
+    GUARDAR.visto = true;
+    if (GUARDAR.prompt && !dentro) {
+      try { GUARDAR.prompt.prompt(); const r = await GUARDAR.prompt.userChoice; if (r && r.outcome === 'accepted') { guardarEstado({ si: 1 }); syncBtnInstalar(); } } catch (err) {}
+      GUARDAR.prompt = null; return;
+    }
+    const share = '<svg class="ico-share" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+    let txt, boton = '';
+    if (dentro) { txt = 'Desde aquí no se puede. Ábrelo en tu navegador y ahí lo guardas en tu pantalla de inicio.'; boton = android ? 'Abrir en Chrome' : 'Copiar la liga'; }
+    else if (ios) txt = `Se queda en tu pantalla de inicio y abre como app, sin descargar nada:</p><ol><li>Toca <b>Compartir</b> ${share} (abajo en Safari; si no lo ves, toca <b>⋯</b>).</li><li>Elige <b>“Agregar a inicio”</b>.</li><li>Toca <b>Agregar</b>. ¡Listo!</li></ol><p hidden>`;
+    else txt = `Se queda en tu pantalla de inicio y abre como app, sin descargar nada:</p><ol><li>Abre el menú del navegador <b>⋮</b>.</li><li>Toca <b>“Instalar app”</b> o <b>“Agregar a la pantalla principal”</b>.</li></ol><p hidden>`;
+    tarjetaGuardar(txt, boton, dentro, android);
+    const no = document.querySelector('#guardarWeb [data-g="no"]'); if (no) no.addEventListener('click', e => { e.stopImmediatePropagation(); cerrarGuardar(); }, { capture: true });
   }
 
   function tourPrimeraVez() {
