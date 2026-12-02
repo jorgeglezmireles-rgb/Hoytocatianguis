@@ -37,8 +37,9 @@
   <!-- Leaflet servido desde el propio sitio; si falla, respaldo en cdnjs -->
   <link rel="stylesheet" href="static/vendor/leaflet-1.9.4/leaflet.css" />
   <link rel="preload" as="script" href="static/vendor/leaflet-1.9.4/leaflet.js" />
-  <link rel="preload" href="static/datos-b9d04e0953.js" as="script" />
-  <link rel="preload" href="static/mapa-base-696784af20.bin" as="fetch" type="application/octet-stream" crossorigin="anonymous" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="anonymous" />
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jorgeglezmireles-rgb/Hoytocatianguis@529644e1652c1371ab630bcd3b092b3a88e3f7b4/tianguis-web/static/mapa-base-696784af20.bin" as="fetch" type="application/octet-stream" crossorigin="anonymous" /><link rel="preload" href="static/datos-b9d04e0953.js" as="script" />
+  
   <style>
     @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: optional; src: url(static/fuentes/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2'); }
     @font-face { font-family: 'Lilita One'; font-style: normal; font-weight: 400; font-display: swap; src: url(static/fuentes/lilita-one-latin-400-normal.woff2) format('woff2'); }
@@ -451,7 +452,7 @@
       </div>
     </div>
   </main>
-  <script type="application/octet-stream" id="mapData" data-src="static/mapa-base-696784af20.bin"></script>
+  <script type="application/octet-stream" id="mapData" data-src="static/mapa-base-696784af20.bin" data-cdn="https://cdn.jsdelivr.net/gh/jorgeglezmireles-rgb/Hoytocatianguis@529644e1652c1371ab630bcd3b092b3a88e3f7b4/tianguis-web/static/mapa-base-696784af20.bin"></script>
 
   <!-- Guía rápida (solo escritorio ancho): aprovecha el espacio libre a la izquierda del mapa -->
   <aside class="guia" id="guia" hidden aria-labelledby="guiaTitle">
@@ -766,7 +767,7 @@
         <button class="btn btn-suave" type="button" data-action="reportar">📍 Reportar un tianguis</button>
         <button class="btn btn-primario" type="button" data-close="modalAcerca">🗺️ Ir al mapa</button>
       </div>
-      <p class="small muted" id="versionSitio" style="margin:0;text-align:center">Versión 2.22 · diciembre 2026</p>
+      <p class="small muted" id="versionSitio" style="margin:0;text-align:center">Versión 2.23 · diciembre 2026</p>
     </div>
   </div>
 
@@ -1180,7 +1181,16 @@
     // El mapa base vive en un archivo aparte (static/mapa-base-*.bin) para que el HTML pese poco
     // y WhatsApp/Facebook puedan leer la vista previa; si viene incrustado (vista previa sin servidor), se usa ese.
     const el = $('mapData'); let bin;
-    if (el.dataset.src) {
+    if (el.dataset.cdn) {   // primero jsDelivr (no gasta ancho de banda de Netlify); si falla o no contesta en 8 s, la copia propia
+      try {
+        const ctl = window.AbortController ? new AbortController() : null, t = ctl && setTimeout(() => ctl.abort(), 8000);
+        const res = await fetch(el.dataset.cdn, ctl ? { signal: ctl.signal } : {});
+        clearTimeout(t);   // el límite es para que conteste, no para la descarga (en 3G lenta tarda más y está bien)
+        if (res.ok) { const b = new Uint8Array(await res.arrayBuffer()); if (b[0] === 0x1f && b[1] === 0x8b) bin = b; }
+      } catch (e) { console.warn('jsDelivr no respondió, uso la copia propia', e); }
+    }
+    if (bin) {}
+    else if (el.dataset.src) {
       const res = await fetch(el.dataset.src);
       if (!res.ok) throw new Error('mapa base ' + res.status);
       bin = new Uint8Array(await res.arrayBuffer());
