@@ -1,6 +1,6 @@
 # Hoy toca tianguis
 
-Versión actual: **2.21** (diciembre 2026).
+Versión actual: **2.22** (diciembre 2026).
 
 Mapa colaborativo de los tianguis de la Ciudad de México: https://hoytocatianguis.com
 
@@ -11,6 +11,11 @@ Mapa colaborativo de los tianguis de la Ciudad de México: https://hoytocatiangu
 Cada cambio que llega a `main` se publica automáticamente.
 
 ## Novedades
+
+### 2.22
+
+- Botón de celular arriba a la derecha para tener el mapa como app en la pantalla de inicio, sin descargar nada. En Android abre la instalación de Chrome; en iPhone explica Compartir → Agregar a inicio. No aparece si ya está instalada ni dentro de la app.
+- El recorrido de bienvenida en celular suma un paso que enseña ese botón.
 
 ### 2.21
 - **Trazos redibujados con las correcciones aprobadas** (diciembre 2026): Portales Oriente (Nevado entre Canarias y Bélgica) y Jardín Balbuena (Retorno 9 de Francisco del Paso y Troncoso y Retorno 7 de Cecilio Robelo) vuelven a tener su calle marcada en el mapa, en lugar de solo el punto. El KittyTianguis (Juan A. Mateos, Vista Alegre), reportado por la comunidad, ya sale trazado sobre su calle.
