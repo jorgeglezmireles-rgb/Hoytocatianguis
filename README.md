@@ -1,6 +1,6 @@
 # Hoy toca tianguis
 
-Versión actual: **2.22** (diciembre 2026).
+Versión actual: **2.23** (diciembre 2026).
 
 Mapa colaborativo de los tianguis de la Ciudad de México: https://hoytocatianguis.com
 
@@ -11,6 +11,10 @@ Mapa colaborativo de los tianguis de la Ciudad de México: https://hoytocatiangu
 Cada cambio que llega a `main` se publica automáticamente.
 
 ## Novedades
+
+### 2.23
+
+- El mapa base (~3 MB) se descarga de jsDelivr, un CDN gratuito que lee este repo público, para gastar menos ancho de banda de Netlify. Si jsDelivr falla o no contesta en 8 segundos, se usa la copia del propio sitio.
 
 ### 2.22
 
