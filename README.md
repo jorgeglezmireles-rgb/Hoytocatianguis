@@ -17,6 +17,7 @@ Cada cambio que llega a `main` se publica automáticamente.
 - **Encabezado más limpio:** arriba solo dice cuántos tianguis hay ("1,494 tianguis y contando"); las fuentes completas (ADIP, solicitudes de transparencia por municipio y comunidad) siguen en "Acerca de".
 - El buscador ahora es una lupita que no tapa los filtros.
 - El filtro de zona dice "CDMX y Edomex" y separa la lista en alcaldías de la Ciudad de México y municipios del Estado de México.
+- El tianguis de Av. José Clemente Orozco en la col. José López Portillo (Iztapalapa) ahora se llama como todo mundo le dice: **Las Torres**. El buscador lo encuentra con los dos nombres y las direcciones viejas redirigen a las nuevas.
 - **"Para pensar cosas" ya es abierto:** se quitó la contraseña, así que cada pieza se puede compartir con su propio link y ya aparece en Google (sitemap, descripción y dirección canónica).
 
 ### 2.24
