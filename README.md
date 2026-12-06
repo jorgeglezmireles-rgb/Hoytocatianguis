@@ -17,6 +17,7 @@ Cada cambio que llega a `main` se publica automáticamente.
 - **Encabezado más limpio:** arriba solo dice cuántos tianguis hay ("1,494 tianguis y contando"); las fuentes completas (ADIP, solicitudes de transparencia por municipio y comunidad) siguen en "Acerca de".
 - El buscador ahora es una lupita que no tapa los filtros.
 - El filtro de zona dice "CDMX y Edomex" y separa la lista en alcaldías de la Ciudad de México y municipios del Estado de México.
+- **"Para pensar cosas" ya es abierto:** se quitó la contraseña, así que cada pieza se puede compartir con su propio link.
 
 ### 2.24
 

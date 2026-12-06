@@ -3558,7 +3558,6 @@
     $('modalFoto').addEventListener('click', e => { if (e.target === $('modalFoto')) closeOverlay('modalFoto'); });
     document.addEventListener('click', e => {
       const pz = e.target.closest('[data-pensar]');
-      if (pz) { let ok = false; try { ok = localStorage.getItem('dt:pensar') === '1'; } catch (err) {} if (!ok) { e.preventDefault(); openPensar(); return; } }
       const t = e.target.closest('[data-day],[data-rec],[data-vote],[data-action],[data-close],[data-hpin],[data-hedit],[data-foto]');
       if (!t) return;
       if (t.dataset.foto) { abrirFoto(t.dataset.foto); return; }
