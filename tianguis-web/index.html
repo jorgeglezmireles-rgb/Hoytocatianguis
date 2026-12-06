@@ -312,7 +312,7 @@
     .dir-sec { font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--tinta-suave); padding: 6px 2px 0; }
     .dir-ayuda { font-size: 13px; color: var(--tinta-suave); padding: 2px 2px 4px; }
     .dir-ayuda button { margin: 4px 4px 0 0; }
-    .buscar-pill { flex: none; height: 36px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px 0 11px; border-radius: 999px;
+    .buscar-pill { flex: none; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0; border-radius: 999px;
       border: 1.5px solid var(--tinta); background: #fff; color: var(--tinta); font-size: 13px; font-weight: 800; cursor: pointer; }
     .buscar-pill:hover { border-color: var(--barro); }
     /* Se queda fija a la izquierda aunque la fila de días se desplace hasta el día marcado */
@@ -419,7 +419,7 @@
       <a class="home-link" id="btnHome" href="./" title="Ver toda la CDMX">
       <div class="brand">
         <h1 class="marca"><picture><source media="(min-width: 1024px)" srcset="static/logo-horizontal.svg" width="472" height="135" /><img src="static/logo-una-linea.svg" width="530" height="68" alt="Hoy toca tianguis" fetchpriority="high" /></picture></h1>
-        <p id="subtitle">Datos ADIP + comunidad</p>
+        <p id="subtitle">Tianguis y contando</p>
       </div>
       </a>
       <button class="btn btn-suave btn-top" id="btnInstalar" type="button" aria-label="Tener el mapa como app en tu celular" title="Tener el mapa como app" hidden>
@@ -431,11 +431,11 @@
       </button>
     </div>
     <div class="days no-scrollbar">
-      <button type="button" class="buscar-pill" id="btnBuscar" aria-label="Buscar tianguis por nombre, colonia, calle o día">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Busca tu tianguis
+      <button type="button" class="buscar-pill" id="btnBuscar" aria-label="Buscar tianguis por nombre, colonia, calle o día" title="Busca tu tianguis">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </button>
-      <label for="alcaldiaSelect" class="sr-only">Filtrar por alcaldía</label>
-      <select id="alcaldiaSelect" class="select"><option value="TODAS">Todas las alcaldías</option></select>
+      <label for="alcaldiaSelect" class="sr-only">Filtrar por alcaldía o municipio</label>
+      <select id="alcaldiaSelect" class="select"><option value="TODAS">CDMX y Edomex</option></select>
       <div id="dayFilterBar" role="group" aria-label="Filtrar por día" style="display:flex;gap:6px"></div>
     </div>
   </header>
@@ -767,7 +767,7 @@
         <button class="btn btn-suave" type="button" data-action="reportar">📍 Reportar un tianguis</button>
         <button class="btn btn-primario" type="button" data-close="modalAcerca">🗺️ Ir al mapa</button>
       </div>
-      <p class="small muted" id="versionSitio" style="margin:0;text-align:center">Versión 2.24 · diciembre 2026</p>
+      <p class="small muted" id="versionSitio" style="margin:0;text-align:center">Versión 2.25 · diciembre 2026</p>
     </div>
   </div>
 
@@ -1567,9 +1567,12 @@
   }
   function fillAlcaldias() {
     const sel = $('alcaldiaSelect'); const cur = sel.value || 'TODAS';
-    const opts = [`<option value="TODAS">Todas las alcaldías (${fmt(RECS.length)})</option>`];
-    for (const a of ADIP.alcaldias) opts.push(`<option value="${escapeHtml(a)}">${escapeHtml(titleCase(a))}${EDOMEX_ALC.has(a) ? ' (Edomex)' : ''} (${RECS.filter(r => r.alcaldia === a).length})</option>`);
-    sel.innerHTML = opts.join(''); sel.value = cur;
+    const opt = a => `<option value="${escapeHtml(a)}">${escapeHtml(titleCase(a))} (${RECS.filter(r => r.alcaldia === a).length})</option>`;
+    const cdmx = ADIP.alcaldias.filter(a => !EDOMEX_ALC.has(a)), edomex = ADIP.alcaldias.filter(a => EDOMEX_ALC.has(a));
+    sel.innerHTML = `<option value="TODAS">CDMX y Edomex (${fmt(RECS.length)})</option>` +
+      `<optgroup label="Ciudad de México · alcaldías">${cdmx.map(opt).join('')}</optgroup>` +
+      (edomex.length ? `<optgroup label="Estado de México · municipios">${edomex.map(opt).join('')}</optgroup>` : '');
+    sel.value = cur;
   }
 
   function renderDayFilterBar() {
@@ -1590,7 +1593,7 @@
     renderDayFilterBar();
     const list = filteredRecs();
     $('counterBadge').textContent = fmt(list.length);
-    $('subtitle').textContent = state.near ? `${fmt(list.length)} tianguis a ${NEAR_KM} km de ti` : `${fmt(list.length)} tianguis · Datos ADIP + comunidad`;
+    $('subtitle').textContent = state.near ? `${fmt(list.length)} tianguis a ${NEAR_KM} km de ti` : `${fmt(list.length)} tianguis${list.length === RECS.length ? ' y contando' : ''}`;
     renderPins(); renderBuffers(); renderLines();
     if (!state.selected) renderSummary();
     if (fit && map && list.length) map.flyToBounds(L.latLngBounds(list.map(r => [r.sede.lat, r.sede.lng])).pad(0.08), { ...padMapa(), duration: .6, maxZoom: 15 });

@@ -1,6 +1,6 @@
 # Hoy toca tianguis
 
-Versión actual: **2.24** (diciembre 2026).
+Versión actual: **2.25** (diciembre 2026).
 
 Mapa colaborativo de los tianguis de la Ciudad de México y su zona metropolitana: https://hoytocatianguis.com
 
@@ -11,6 +11,12 @@ Mapa colaborativo de los tianguis de la Ciudad de México y su zona metropolitan
 Cada cambio que llega a `main` se publica automáticamente.
 
 ## Novedades
+
+### 2.25
+
+- **Encabezado más limpio:** arriba solo dice cuántos tianguis hay ("1,494 tianguis y contando"); las fuentes completas (ADIP, solicitudes de transparencia por municipio y comunidad) siguen en "Acerca de".
+- El buscador ahora es una lupita que no tapa los filtros.
+- El filtro de zona dice "CDMX y Edomex" y separa la lista en alcaldías de la Ciudad de México y municipios del Estado de México.
 
 ### 2.24
 
