@@ -1,16 +1,23 @@
 # Hoy toca tianguis
 
-Versión actual: **2.23** (diciembre 2026).
+Versión actual: **2.24** (diciembre 2026).
 
-Mapa colaborativo de los tianguis de la Ciudad de México: https://hoytocatianguis.com
+Mapa colaborativo de los tianguis de la Ciudad de México y su zona metropolitana: https://hoytocatianguis.com
 
 - `tianguis-web/`: el sitio estático tal como se publica (Netlify lo sirve sin build).
-- Datos base: catálogo de tianguis de la ADIP (CDMX). Mapa base: © colaboradores de OpenStreetMap (ODbL).
+- Datos base: catálogo de tianguis de la ADIP (CDMX) y respuestas de transparencia de los ayuntamientos de Nezahualcóyotl (SAIMEX 00389/NEZA/IP/2026), Texcoco (00195/TEXCOCO/IP/2026) y Tlalnepantla de Baz (00978/TLALNEPANTLA/IP/2026). Mapa base: © colaboradores de OpenStreetMap (ODbL).
 - Datos comunitarios y cuentas: Supabase. La llave incluida en el código es la *publishable key*, pública por diseño; el acceso está protegido con RLS.
 
 Cada cambio que llega a `main` se publica automáticamente.
 
 ## Novedades
+
+### 2.24
+
+- **Llegan los primeros municipios del Estado de México:** 124 tianguis de Nezahualcóyotl (62), Texcoco (23) y Tlalnepantla de Baz (39), con los datos que dieron sus ayuntamientos por transparencia. Salen en el filtro como "(Edomex)" y tienen sus páginas por municipio, día y colonia.
+- Cada tianguis va trazado sobre sus calles reales. Cuando el ayuntamiento no dio el tramo exacto, la línea sale punteada para que la comunidad la corrija.
+- Tlalnepantla no dio horarios: se muestran de 8:00 a 17:00 marcados "por confirmar".
+- Mapa base ampliado a la zona metropolitana: una segunda capa (`zona-edomex`) que solo se descarga cuando miras fuera de la CDMX, también desde jsDelivr.
 
 ### 2.23
 

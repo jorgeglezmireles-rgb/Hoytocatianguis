@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <title>Hoy toca tianguis · Mapa de tianguis de la CDMX: cuáles hay hoy cerca de ti</title>
-  <meta name="description" content="¿Qué tianguis hay hoy cerca de ti? Mapa de los 1,367 tianguis de la Ciudad de México: qué días se ponen, horarios, calles y puestos recomendados por la comunidad." />
+  <meta name="description" content="¿Qué tianguis hay hoy cerca de ti? Mapa de los más de 1,400 tianguis de la Ciudad de México, Nezahualcóyotl, Texcoco y Tlalnepantla: qué días se ponen, horarios, calles y puestos recomendados por la comunidad." />
   <link rel="canonical" href="https://hoytocatianguis.com/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Hoy toca tianguis" />
   <meta property="og:locale" content="es_MX" />
   <meta property="og:url" content="https://hoytocatianguis.com/" />
   <meta property="og:title" content="Hoy toca tianguis · Mapa colaborativo de los tianguis de la CDMX" />
-  <meta property="og:description" content="Los 1,367 tianguis de la Ciudad de México en un mapa, día por día, con recomendaciones de la comunidad." />
+  <meta property="og:description" content="Más de 1,400 tianguis de la CDMX, Neza, Texcoco y Tlalnepantla en un mapa, día por día, con recomendaciones de la comunidad." />
   <meta property="og:image" content="https://hoytocatianguis.com/compartir.jpg?v=3" />
   <meta property="og:image:secure_url" content="https://hoytocatianguis.com/compartir.jpg?v=3" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -21,7 +21,7 @@
   <meta name="twitter:site" content="@GlezMireles" />
   <meta name="twitter:creator" content="@GlezMireles" />
   <meta name="twitter:title" content="Hoy toca tianguis · Mapa colaborativo de los tianguis de la CDMX" />
-  <meta name="twitter:description" content="Los 1,367 tianguis de la Ciudad de México en un mapa, día por día, con recomendaciones de la comunidad." />
+  <meta name="twitter:description" content="Más de 1,400 tianguis de la CDMX, Neza, Texcoco y Tlalnepantla en un mapa, día por día, con recomendaciones de la comunidad." />
   <meta name="twitter:image" content="https://hoytocatianguis.com/compartir.jpg?v=3" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hoytocatianguis.com/#website","url":"https://hoytocatianguis.com/","name":"Hoy toca tianguis","inLanguage":"es-MX","description":"Mapa colaborativo de los tianguis de la Ciudad de México, día por día, con datos abiertos de la ADIP y recomendaciones de la comunidad.","publisher":{"@id":"https://hoytocatianguis.com/#org"}},{"@type":"Organization","@id":"https://hoytocatianguis.com/#org","name":"Hoy toca tianguis","url":"https://hoytocatianguis.com/","logo":"https://hoytocatianguis.com/apple-touch-icon.png","founder":{"@type":"Person","name":"Jorge González Mireles","sameAs":["https://x.com/GlezMireles"]},"sameAs":["https://x.com/GlezMireles"]}]}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="static/vendor/leaflet-1.9.4/leaflet.css" />
   <link rel="preload" as="script" href="static/vendor/leaflet-1.9.4/leaflet.js" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin="anonymous" />
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jorgeglezmireles-rgb/Hoytocatianguis@529644e1652c1371ab630bcd3b092b3a88e3f7b4/tianguis-web/static/mapa-base-696784af20.bin" as="fetch" type="application/octet-stream" crossorigin="anonymous" /><link rel="preload" href="static/datos-b9d04e0953.js" as="script" />
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jorgeglezmireles-rgb/Hoytocatianguis@529644e1652c1371ab630bcd3b092b3a88e3f7b4/tianguis-web/static/mapa-base-696784af20.bin" as="fetch" type="application/octet-stream" crossorigin="anonymous" /><link rel="preload" href="static/datos-8402ee9e74.js" as="script" />
   
   <style>
     @font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 200 800; font-display: optional; src: url(static/fuentes/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2'); }
@@ -452,7 +452,7 @@
       </div>
     </div>
   </main>
-  <script type="application/octet-stream" id="mapData" data-src="static/mapa-base-696784af20.bin" data-cdn="https://cdn.jsdelivr.net/gh/jorgeglezmireles-rgb/Hoytocatianguis@529644e1652c1371ab630bcd3b092b3a88e3f7b4/tianguis-web/static/mapa-base-696784af20.bin"></script>
+  <script type="application/octet-stream" id="mapData" data-zona="static/zona-edomex-194e0b5afe.bin" data-zona-cdn="https://cdn.jsdelivr.net/gh/jorgeglezmireles-rgb/Hoytocatianguis@8390a8acf4f694510700e31c16e9e331b9dea9e4/tianguis-web/static/zona-edomex-194e0b5afe.bin" data-src="static/mapa-base-696784af20.bin" data-cdn="https://cdn.jsdelivr.net/gh/jorgeglezmireles-rgb/Hoytocatianguis@529644e1652c1371ab630bcd3b092b3a88e3f7b4/tianguis-web/static/mapa-base-696784af20.bin"></script>
 
   <!-- Guía rápida (solo escritorio ancho): aprovecha el espacio libre a la izquierda del mapa -->
   <aside class="guia" id="guia" hidden aria-labelledby="guiaTitle">
@@ -486,7 +486,7 @@
     </button>
     <button class="fab fab-osc" type="button" id="btnLista" aria-label="Buscar tianguis por colonia, calle o alcaldía" title="Buscar por colonia, calle o alcaldía">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
-      <span id="counterBadge">1,367</span>
+      <span id="counterBadge">1,491</span>
     </button>
   </div>
 
@@ -496,7 +496,7 @@
       <button class="handle only-mobile" type="button" id="sheetHandle" aria-label="Cambiar tamaño de la ficha"><span></span></button>
       <div id="sheetHeader" data-modo="inicio">
       <h2 class="serif resalte">¿A cuál vamos hoy?</h2>
-      <p class="muted small" style="margin:2px 0 0">1,367 tianguis con estos filtros. Toca un punto del mapa o abre el directorio.</p>
+      <p class="muted small" style="margin:2px 0 0">1,491 tianguis con estos filtros. Toca un punto del mapa o abre el directorio.</p>
       <button type="button" class="busca-falsa" style="margin-top:8px" data-action="buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>Busca por colonia, calle o alcaldía</button></div>
     </div>
     <div class="sheet-body" id="sheetBody"></div>
@@ -753,21 +753,21 @@
         <h3 class="serif resalte" id="acercaTitle">Acerca de Hoy toca tianguis</h3>
         <button class="icon-btn" type="button" data-close="modalAcerca" aria-label="Cerrar">✕</button>
       </div>
-      <p>Hoy toca tianguis es un mapa <strong>colaborativo y gratuito</strong> de los tianguis de la Ciudad de México: dónde se ponen, qué días, a qué hora y qué vale la pena encontrar en ellos. Es colaborativo porque ningún registro oficial los tiene todos: la única forma de tener un mapa completo es construirlo entre todas y todos.</p>
+      <p>Hoy toca tianguis es un mapa <strong>colaborativo y gratuito</strong> de los tianguis de la Ciudad de México y su zona metropolitana: dónde se ponen, qué días, a qué hora y qué vale la pena encontrar en ellos. Es colaborativo porque ningún registro oficial los tiene todos: la única forma de tener un mapa completo es construirlo entre todas y todos.</p>
       <p>Soy <strong>Jorge González Mireles</strong> (<a href="https://x.com/GlezMireles" target="_blank" rel="noopener">@GlezMireles</a> en X), periodista y especialista en visualización de datos, y amante de los tianguis.</p>
       <h4 class="marcador" style="margin:6px 0 0;font-size:16px">Cómo surgió</h4>
       <p>Esta es la segunda versión de un mapa que publiqué en Tableau en 2021. Todo empezó en Twitter, cuando Twitter no era solo odio y la gente hacía cosas chidas: alguien preguntó dónde podía comer tacos de barbacoa un martes, y mi amigo Marco respondió arrobándome: “si alguien sabe, debe ser Jorge”.</p>
       <p>La verdad es que no sabía. Pero me quedé pensando: la barbacoa es comida de sábado y domingo, y quererla un martes es desafiar la temporalidad de la comida, la regla del tiempo. Eso solo puede pasar en un lugar tan peculiar como el tianguis, que se pone cualquier día, a cualquier hora, y ofrece lo que en otro lado solo hay ciertos días.</p>
       <p>Pregunté a otras personas y Paloma Villagómez, hoy académica de la Universidad de Guadalajara y entonces en El Colmex, nos señaló la base de datos abierta del gobierno de la Ciudad de México donde venían todos los tianguis. Ella no tenía tiempo de trabajarla; yo, en mis ratos libres, la cargué de manera muy básica en Tableau. El mapa se volvió un poco viral, pero siempre me quedó la espinita de hacerlo bien: entre todas las personas que disfrutamos los tianguis para pasear, pensar, comer, encontrar alguna cháchara o un outfit nuevo en la paca.</p>
-      <p>Mi punto de partida son los datos abiertos de la Agencia Digital de Innovación Pública (ADIP) de la CDMX, que registran más de 1,300 tianguis. Pero hay muchos más que no aparecen ahí. Por eso cualquier persona registrada puede recomendar puestos y reportar los tianguis que falten; yo reviso cada reporte antes de que aparezca en el mapa.</p>
-      <p class="small muted">Recomendaciones de la comunidad: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="license noopener">CC BY-SA 4.0</a> · Código: AGPL-3.0 · Tianguis oficiales: ADIP CDMX (sitio no oficial) · Mapa base: © colaboradores de OpenStreetMap (ODbL) · “Hoy toca tianguis” y su logo son de Jorge González Mireles. Contacto: <a href="mailto:jorge.glezmireles@gmail.com">jorge.glezmireles@gmail.com</a> · X: <a href="https://x.com/GlezMireles" target="_blank" rel="noopener">@GlezMireles</a> · <a href="terminos.html">Términos y licencias</a> · <a href="privacidad.html">Aviso de privacidad</a></p>
+      <p>Mi punto de partida son los datos abiertos de la Agencia Digital de Innovación Pública (ADIP) de la CDMX, que registran más de 1,300 tianguis. Desde diciembre de 2026 también están los tianguis de Nezahualcóyotl, Texcoco y Tlalnepantla, que pedí a sus ayuntamientos por transparencia (solicitudes SAIMEX 00389/NEZA/IP/2026, 00195/TEXCOCO/IP/2026 y 00978/TLALNEPANTLA/IP/2026); los demás municipios del Estado de México vienen en camino. Pero hay muchos más que no aparecen en ningún registro. Por eso cualquier persona registrada puede recomendar puestos y reportar los tianguis que falten; yo reviso cada reporte antes de que aparezca en el mapa.</p>
+      <p class="small muted">Recomendaciones de la comunidad: <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="license noopener">CC BY-SA 4.0</a> · Código: AGPL-3.0 · Tianguis oficiales: ADIP CDMX y ayuntamientos de Nezahualcóyotl (SAIMEX 00389/NEZA/IP/2026), Texcoco (SAIMEX 00195/TEXCOCO/IP/2026) y Tlalnepantla (SAIMEX 00978/TLALNEPANTLA/IP/2026) (sitio no oficial) · Mapa base: © colaboradores de OpenStreetMap (ODbL) · “Hoy toca tianguis” y su logo son de Jorge González Mireles. Contacto: <a href="mailto:jorge.glezmireles@gmail.com">jorge.glezmireles@gmail.com</a> · X: <a href="https://x.com/GlezMireles" target="_blank" rel="noopener">@GlezMireles</a> · <a href="terminos.html">Términos y licencias</a> · <a href="privacidad.html">Aviso de privacidad</a></p>
       <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px">
         <a class="btn btn-suave" href="/tianguis/" style="text-decoration:none">🗂️ Todos por alcaldía</a>
         <a class="btn btn-suave" href="datos.html" data-pensar style="text-decoration:none">💭 Para pensar cosas</a>
         <button class="btn btn-suave" type="button" data-action="reportar">📍 Reportar un tianguis</button>
         <button class="btn btn-primario" type="button" data-close="modalAcerca">🗺️ Ir al mapa</button>
       </div>
-      <p class="small muted" id="versionSitio" style="margin:0;text-align:center">Versión 2.23 · diciembre 2026</p>
+      <p class="small muted" id="versionSitio" style="margin:0;text-align:center">Versión 2.24 · diciembre 2026</p>
     </div>
   </div>
 
@@ -964,7 +964,7 @@
   </script>
   <!-- Cuentas y recomendaciones compartidas (Supabase), sin bloquear. Si no carga, el mapa sigue en modo vista previa. -->
   <script async id="supaJs" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
-  <script src="static/datos-b9d04e0953.js"></script>
+  <script src="static/datos-8402ee9e74.js"></script>
 <script>
   'use strict';
   /* =========================================================
@@ -978,7 +978,7 @@
      ========================================================= */
   /* ADIP en static/datos-*.js */
   // Nombres curados por la comunidad (no vienen de ADIP)
-  const ALIAS = {"adip-358": "Tianguis Condesa (Pachuca)", "adip-413": "Tianguis La Lagunilla / Morelos", "adip-389": "Bazar del Oro (Cibeles)", "adip-375": "Tianguis Santa María la Ribera", "adip-380": "Tianguis Río de la Plata", "adip-352": "Tianguis Rafael Delgado", "adip-829": "Tianguis Santa Cruz Meyehualco", "adip-963": "Tianguis José López Portillo (Las Torres)", "adip-782": "Tianguis Renovación (Eje 6 Sur)", "adip-799": "Tianguis Juan Escutia / El Salado", "adip-832": "Tianguis La Colmena (Av. Texcoco)", "adip-485": "Tianguis San Felipe de Jesús", "adip-458": "Tianguis El Coyol", "adip-564": "Tianguis Progreso Nacional", "adip-537": "Tianguis Vallejo (Elorduy)", "adip-601": "Tianguis Guadalupe Victoria", "adip-226": "Tianguis Américas Unidas", "adip-208": "Tianguis Portales (Bélgica)", "adip-189": "Tianguis Piedad Narvarte", "adip-204": "Tianguis Narvarte (Cumbres de Maltrata)", "coy-134": "Tianguis Ajusco Coyoacán (Totonacas)", "coy-44": "Tianguis CTM Culhuacán (La Virgen)", "coy-56": "Tianguis Pedregal de Santa Úrsula", "coy-13": "Tianguis Pedregal de Carrasco (Av. Imán)", "adip-1145": "Tianguis Pedregal de San Nicolás", "adip-1201": "Tianguis Héroes de Padierna", "adip-1200": "Tianguis Isidro Fabela", "adip-1167": "Tianguis Cultura Maya", "adip-96": "Tianguis Bajo Puentes de Santa Fe", "adip-74": "Tianguis Olivar del Conde", "adip-58": "Tianguis Cristo Rey (Unidad Santa Fe)", "adip-19": "Tianguis Merced Gómez (Av. Centenario)", "adip-1077": "Tianguis Anáhuac (Lago Xochimilco)", "adip-1063": "Tianguis Escandón (José Martí)", "adip-1061": "Tianguis Polanco (Jaime Balmes)", "adip-149": "Tianguis El Rosario (Plaza Palomares)", "adip-167": "Tianguis Las Trancas (Chamulas)", "adip-155": "Tianguis San Juan Tlihuaca", "adip-1281": "Tianguis Pensador Mexicano (Calle China)", "adip-1275": "Tianguis Adolfo López Mateos", "adip-658": "Tianguis Agrícola Oriental (Sur 8)", "adip-661": "Tianguis Infonavit Iztacalco (Girasol)", "adip-1314": "Tianguis Santa María Nativitas", "adip-1315": "Tianguis San Luis Tlaxialtemalco", "adip-1093": "Tianguis La Estación (Pino Suárez)", "adip-1094": "Tianguis Santa Catarina (Pípila)", "adip-1045": "Tianguis Santa Teresa", "adip-1038": "Tianguis San Francisco (Presilla)", "adip-344": "Tianguis San José de los Cedros", "adip-1084": "Tianguis San Pedro Atocpan"};
+  const ALIAS = {"adip-358": "Tianguis Condesa (Pachuca)", "adip-413": "Tianguis La Lagunilla / Morelos", "adip-389": "Bazar del Oro (Cibeles)", "adip-375": "Tianguis Santa María la Ribera", "adip-380": "Tianguis Río de la Plata", "adip-352": "Tianguis Rafael Delgado", "adip-829": "Tianguis Santa Cruz Meyehualco", "adip-963": "Tianguis José López Portillo (Las Torres)", "adip-782": "Tianguis Renovación (Eje 6 Sur)", "adip-799": "Tianguis Juan Escutia / El Salado", "adip-832": "Tianguis La Colmena (Av. Texcoco)", "adip-485": "Tianguis San Felipe de Jesús", "adip-458": "Tianguis El Coyol", "adip-564": "Tianguis Progreso Nacional", "adip-537": "Tianguis Vallejo (Elorduy)", "adip-601": "Tianguis Guadalupe Victoria", "adip-226": "Tianguis Américas Unidas", "adip-208": "Tianguis Portales (Bélgica)", "adip-189": "Tianguis Piedad Narvarte", "adip-204": "Tianguis Narvarte (Cumbres de Maltrata)", "coy-134": "Tianguis Ajusco Coyoacán (Totonacas)", "coy-44": "Tianguis CTM Culhuacán (La Virgen)", "coy-56": "Tianguis Pedregal de Santa Úrsula", "coy-13": "Tianguis Pedregal de Carrasco (Av. Imán)", "adip-1145": "Tianguis Pedregal de San Nicolás", "adip-1201": "Tianguis Héroes de Padierna", "adip-1200": "Tianguis Isidro Fabela", "adip-1167": "Tianguis Cultura Maya", "adip-96": "Tianguis Bajo Puentes de Santa Fe", "adip-74": "Tianguis Olivar del Conde", "adip-58": "Tianguis Cristo Rey (Unidad Santa Fe)", "adip-19": "Tianguis Merced Gómez (Av. Centenario)", "adip-1077": "Tianguis Anáhuac (Lago Xochimilco)", "adip-1063": "Tianguis Escandón (José Martí)", "adip-1061": "Tianguis Polanco (Jaime Balmes)", "adip-149": "Tianguis El Rosario (Plaza Palomares)", "adip-167": "Tianguis Las Trancas (Chamulas)", "adip-155": "Tianguis San Juan Tlihuaca", "adip-1281": "Tianguis Pensador Mexicano (Calle China)", "adip-1275": "Tianguis Adolfo López Mateos", "adip-658": "Tianguis Agrícola Oriental (Sur 8)", "adip-661": "Tianguis Infonavit Iztacalco (Girasol)", "adip-1314": "Tianguis Santa María Nativitas", "adip-1315": "Tianguis San Luis Tlaxialtemalco", "adip-1093": "Tianguis La Estación (Pino Suárez)", "adip-1094": "Tianguis Santa Catarina (Pípila)", "adip-1045": "Tianguis Santa Teresa", "adip-1038": "Tianguis San Francisco (Presilla)", "adip-344": "Tianguis San José de los Cedros", "adip-1084": "Tianguis San Pedro Atocpan", "neza-001": "Tianguis Pirules", "neza-002": "Tianguis Nezahualcóyotl", "neza-003": "Tianguis Caballo Bayo", "neza-004": "Tianguis 4a. Avenida", "neza-005": "Tianguis Mañanitas", "neza-006": "Tianguis Amanecer Ranchero", "neza-007": "Tianguis Sol", "neza-008": "Tianguis Águilas", "neza-009": "Tianguis Loma Bonita", "neza-010": "Tianguis José del Pilar", "neza-011": "Tianguis Reforma 1", "neza-012": "Tianguis Reforma 2", "neza-013": "Tianguis Nezahualpilli", "neza-014": "Tianguis Castillo", "neza-015": "Tianguis Fuentes", "neza-016": "Tianguis Vírgenes", "neza-017": "Tianguis Flores", "neza-018": "Tianguis Evolución", "neza-019": "Tianguis Zempoala", "neza-020": "Tianguis Cama de Piedra", "neza-021": "Tianguis Mañanitas", "neza-022": "Tianguis Edo. de México", "neza-023": "Tianguis Tepozanes", "neza-024": "Tianguis Independencia", "neza-025": "Tianguis Agua Azul", "neza-026": "Tianguis Oaxaca", "neza-027": "Tianguis Maravillas", "neza-028": "Tianguis Metro 1", "neza-029": "Tianguis Metro 2", "neza-030": "Tianguis Metro 3", "neza-031": "Tianguis Norte 1", "neza-032": "Tianguis Malinche", "neza-033": "Tianguis Cuauhtémoc", "neza-034": "Tianguis Morelos", "neza-035": "Tianguis Antonio Caso", "neza-036": "Tianguis Bordo", "neza-037": "Tianguis Parque", "neza-038": "Tianguis Álamos", "neza-039": "Tianguis Santa Martha", "neza-040": "Tianguis Chalco", "neza-041": "Tianguis Esperanza", "neza-042": "Tianguis Bombas", "neza-044": "Tianguis Unión de Tianguistas", "neza-045": "Tianguis Oaxaca II", "neza-046": "Tianguis Bordo", "neza-047": "Tianguis San Juan", "neza-048": "Tianguis Cielito Lindo", "neza-049": "Tianguis Juárez", "neza-050": "Tianguis Palmas", "neza-051": "Tianguis Romero", "neza-052": "Tianguis Ampliación Ciudad Lago", "neza-053": "Tianguis Campestre Guadalupana", "neza-054": "Tianguis Ampliación Ciudad Lago", "neza-055": "Tianguis Joyas de Aragón", "neza-056": "Tianguis Lázaro Cárdenas", "neza-057": "Tianguis Canal de Sales", "neza-058": "Tianguis Vergel de Guadalupe", "neza-059": "Tianguis Campestre Guadalupana", "neza-060": "Tianguis Ampliación Ciudad Lago", "neza-061": "Tianguis Impulsora", "neza-062": "Tianguis Campestre Guadalupana", "neza-063": "Tianguis Ciudad Lago Vías", "tex-01": "Tianguis Las Torres (Joyas de Santa Ana)", "tex-02": "Tianguis ISSSTE Huexotla", "tex-03": "Tianguis San Pedro Cuautlalpan", "tex-04": "Tianguis Tocuila", "tex-05": "Tianguis Santa Cruz de Arriba", "tex-06": "Tianguis San Joaquín Coapango", "tex-07": "Tianguis San Simón", "tex-08": "Tianguis Cuautlalpan", "tex-09": "Tianguis La Purificación Tepetitla", "tex-10": "Tianguis Montecillo (miércoles)", "tex-11": "Tianguis Tlaixpan", "tex-12": "Tianguis San Bernardino", "tex-13": "Tianguis Tequexquináhuac", "tex-14": "Tianguis Boyeros", "tex-15": "Tianguis Pentecostés", "tex-16": "Tianguis San Felipe", "tex-17": "Tianguis Huexotla (sábado)", "tex-18": "Tianguis La Conchita", "tex-19": "Tianguis Salitrería", "tex-20": "Tianguis Coatlinchán", "tex-21": "Tianguis Campo Florido", "tex-22": "Tianguis Montecillo (domingo)", "tex-23": "Tianguis Las Vegas", "tla-01": "Tianguis Xocoyahualco", "tla-02": "Tianguis Mirador", "tla-03": "Tianguis Vista Hermosa", "tla-04": "Tianguis La Loma Tlalnemex", "tla-05": "Tianguis La Loma Tlalnemex", "tla-06": "Tianguis La Hidalgo", "tla-07": "Tianguis San Pablo Xalpa", "tla-08": "Tianguis San Pablo Xalpa", "tla-09": "Tianguis San Pablo Xalpa", "tla-10": "Tianguis Los Reyes Ixtacala 2a Sección", "tla-11": "Tianguis Los Reyes Ixtacala", "tla-12": "Tianguis Los Reyes Ixtacala", "tla-13": "Tianguis Los Reyes Ixtacala", "tla-14": "Tianguis Los Reyes Ixtacala", "tla-15": "Tianguis Tequexquinahuac", "tla-16": "Tianguis Jacarandas", "tla-17": "Tianguis Tenayo", "tla-18": "Tianguis Tenayo", "tla-19": "Tianguis San Andrés", "tla-20": "Tianguis San Rafael", "tla-21": "Tianguis La Blanca", "tla-22": "Tianguis La Blanca", "tla-23": "Tianguis Barrientos", "tla-24": "Tianguis Olivo", "tla-25": "Tianguis Olivo", "tla-26": "Tianguis Prensa Nacional", "tla-27": "Tianguis Prensa Nacional", "tla-28": "Tianguis Viveros de Rosena", "tla-29": "Tianguis Fraccionamiento Santa Cecilia", "tla-30": "Tianguis Santa Cecilia", "tla-31": "Tianguis Dr. Jorge Jiménez Cantú", "tla-32": "Tianguis Lomas de Tepeolulco", "tla-33": "Tianguis San Juan Ixhuatepec", "tla-34": "Tianguis Dr. Jorge Jiménez Cantú", "tla-35": "Tianguis Marina Nacional", "tla-36": "Tianguis San José", "tla-37": "Tianguis Lomas de Tepeolulco", "tla-38": "Tianguis La Laguna", "tla-39": "Tianguis Lázaro Cárdenas 2a Sección (La Presa)"};
 
   const DAYS = [
     { key: 'LUNES',     label: 'Lunes',     short: 'LU', hex: '#1675AE' },
@@ -1035,7 +1035,7 @@
 
   /* ---------- Encuadre: en escritorio el panel de la derecha tapa parte del mapa ---------- */
   // Encuadre de toda la ciudad: el rectángulo que contiene todos los puntos de tianguis
-  const ciudadBounds = () => SEDES.reduce((b, s) => [[Math.min(b[0][0], s.lat), Math.min(b[0][1], s.lng)], [Math.max(b[1][0], s.lat), Math.max(b[1][1], s.lng)]], [[90, 180], [-90, -180]]);
+  const ciudadBounds = () => SEDES.filter(s => s.recs.some(r => !/^(neza|tex|tla)-/.test(r.id))).reduce((b, s) => [[Math.min(b[0][0], s.lat), Math.min(b[0][1], s.lng)], [Math.max(b[1][0], s.lat), Math.max(b[1][1], s.lng)]], [[90, 180], [-90, -180]]);
   const anchoPanel = () => innerWidth >= 1024 ? ($('sheet').offsetWidth || 420) + 16 : 0;
   // Guía de la izquierda (escritorio ancho): también ocupa espacio del mapa
   const anchoGuia = () => innerWidth >= 1180 && $('guia') && !$('guia').hidden ? ($('guia').offsetWidth || 300) + 16 : 0;
@@ -1068,6 +1068,7 @@
   const diasTexto = rec => rec.dias.length === 7 ? 'Todos los días' : rec.dias.map(d => d.label).join(', ');
 
   // Radio del buffer: área proporcional a oferentes (raíz cuadrada). Sin dato -> sin círculo.
+  const EDOMEX_ID = /^(neza|tex|tla)-/, EDOMEX_ALC = new Set(['NEZAHUALCÓYOTL', 'TEXCOCO', 'TLALNEPANTLA DE BAZ']);   // municipios del Edomex (2.24)
   const bufferRadius = ofer => ofer > 0 ? Math.min(600, Math.max(40, 12 * Math.sqrt(ofer))) : 0;
 
   /* ---------- Estado ---------- */
@@ -1090,6 +1091,10 @@
   const LINE_ZOOM = 15;
   let map, canvas, pinLayer, bufferLayer, lineLayer, selLayer, selMarker, baseLayer;
   const BASE = { ready: false, d: null, feats: [], grid: new Map(), gridBajo: new Map(), names: [], sello: null, nSello: 0 };
+  // Zona metropolitana (2.24): segunda capa, solo lo que queda fuera del recuadro de BASE
+  const ZONA = { ready: false, cargando: false, d: null, feats: [], grid: new Map(), gridBajo: new Map(), names: [], sello: null, nSello: 0 };
+  const CAPAS = [BASE, ZONA];
+  const BASE_CAJA = [19.03, -99.38, 19.61, -98.93], ZONA_CAJA = [19.187, -99.538, 19.871, -98.639];   // s, w, n, e
   const CELL = 0.02;
   const KIND = ['road', 'green', 'water'];
 
@@ -1170,7 +1175,49 @@
       w.postMessage({ bin, gz, CELL });
     });
   }
+  function armarCapa(C, d) {
+    C.d = d; C.names = d.names.split('\n'); C.feats = new Array(d.kind.length);
+    const monta = g => { const m = new Map(); g.keys.forEach((k, i) => m.set(k, g.ids.subarray(g.start[i], g.start[i + 1]))); return m; };
+    C.grid = monta(d.grid); C.gridBajo = monta(d.gridBajo);
+    C.sello = new Uint32Array(d.kind.length);
+    C.ready = true;
+  }
+  // Baja un .bin: primero de jsDelivr (no gasta ancho de banda de Netlify); si falla o no contesta en 8 s, la copia propia
+  async function bajarBin(cdn, src) {
+    let bin;
+    if (cdn) {
+      try {
+        const ctl = window.AbortController ? new AbortController() : null, t = ctl && setTimeout(() => ctl.abort(), 8000);
+        const res = await fetch(cdn, ctl ? { signal: ctl.signal } : {});
+        clearTimeout(t);   // el límite es para que conteste, no para la descarga
+        if (res.ok) { const b = new Uint8Array(await res.arrayBuffer()); if (b[0] === 0x1f && b[1] === 0x8b) bin = b; }
+      } catch (e) { console.warn('jsDelivr no respondió, uso la copia propia', e); }
+    }
+    if (!bin) { const res = await fetch(src); if (!res.ok) throw new Error('mapa ' + res.status); bin = new Uint8Array(await res.arrayBuffer()); }
+    let gz = bin[0] === 0x1f && bin[1] === 0x8b;
+    if (gz && !('DecompressionStream' in window)) { bin = await gunzip(bin); gz = false; }
+    try { return await leerEnWorker(bin, gz); }
+    catch (e) { console.warn('Mapa sin Worker', e); return leerMapaBase(gz ? await gunzip(bin) : bin, CELL); }
+  }
+  // La zona metropolitana se baja solo si el mapa mira hacia allá (centro fuera de la CDMX, o de cerca junto al borde)
+  const fueraDeBase = (la, lo) => la < BASE_CAJA[0] || la > BASE_CAJA[2] || lo < BASE_CAJA[1] || lo > BASE_CAJA[3];
+  function quizaZona() {
+    const el = $('mapData');
+    if (!map || ZONA.ready || ZONA.cargando || !el || !el.dataset.zona || !BASE.ready) return;
+    const b = map.getBounds(), c = map.getCenter(), z = map.getZoom();
+    const tocaZona = !(b.getNorth() < ZONA_CAJA[0] || b.getSouth() > ZONA_CAJA[2] || b.getEast() < ZONA_CAJA[1] || b.getWest() > ZONA_CAJA[3]);
+    const asoma = fueraDeBase(b.getSouth(), b.getWest()) || fueraDeBase(b.getNorth(), b.getEast());
+    if (!tocaZona || !(fueraDeBase(c.lat, c.lng) || (z >= 13 && asoma))) return;
+    ZONA.cargando = true;
+    bajarBin(el.dataset.zonaCdn, el.dataset.zona).then(d => { armarCapa(ZONA, d); baseLayer.redraw(); })
+      .catch(e => { console.warn('No se pudo bajar la zona metropolitana', e); ZONA.cargando = false; });
+  }
   // Cada calle se arma como objeto solo cuando hace falta dibujarla o consultarla
+  function featDe(C, id) {
+    let f = C.feats[id];
+    if (!f) { const d = C.d, k = id * 4; f = C.feats[id] = { kind: KIND[d.kind[id]], c: d.cls[id], name: d.name[id], ns: d.name[id] >= 0 ? C.names[d.name[id]] : '', pts: d.pts.subarray(d.off[id], d.off[id + 1]), bbox: [d.bbox[k], d.bbox[k + 1], d.bbox[k + 2], d.bbox[k + 3]] }; }
+    return f;
+  }
   function feat(id) {
     let f = BASE.feats[id];
     if (!f) { const d = BASE.d, k = id * 4; f = BASE.feats[id] = { kind: KIND[d.kind[id]], c: d.cls[id], name: d.name[id], pts: d.pts.subarray(d.off[id], d.off[id + 1]), bbox: [d.bbox[k], d.bbox[k + 1], d.bbox[k + 2], d.bbox[k + 3]] }; }
@@ -1199,24 +1246,22 @@
     if (gz && !('DecompressionStream' in window)) { bin = await gunzip(bin); gz = false; }   // navegadores viejos: descomprime con pako
     try { d = await leerEnWorker(bin, gz); }
     catch (e) { console.warn('Mapa base sin Worker', e); d = leerMapaBase(gz ? await gunzip(bin) : bin, CELL); }
-    BASE.d = d; BASE.names = d.names.split('\n'); BASE.feats = new Array(d.kind.length);
-    const monta = g => { const m = new Map(); g.keys.forEach((k, i) => m.set(k, g.ids.subarray(g.start[i], g.start[i + 1]))); return m; };
-    BASE.grid = monta(d.grid); BASE.gridBajo = monta(d.gridBajo);
-    BASE.sello = new Uint32Array(d.kind.length);
-    BASE.ready = true;
+    armarCapa(BASE, d);
     try { performance.mark('mapa-base-listo'); } catch (e) {}
     // Trazos de tianguis
     BASE.tramosObj = JSON.parse(d.tramos);
+    if (ADIP.tramosExtra) Object.assign(BASE.tramosObj, ADIP.tramosExtra);   // Edomex (2.24)
+    for (const id of ADIP.aproxExtra || []) { const r = REC_BY_ID[id]; if (r) r.aprox = true; }
     for (const [id, t] of Object.entries(BASE.tramosObj)) {
       const rec = REC_BY_ID[id]; if (!rec || rec.trazoCom || rec.sinTrazo) continue;
-      rec.lines = t.l; rec.tq = t.q; rec.tn = t.n;
+      rec.lines = t.l; rec.tq = t.q; rec.tn = t.n; rec.aprox = rec.aprox || !!t.a;
     }
   }
 
   // El mapa ya está en pantalla cuando llegan las calles: se pintan y se ponen los trazos de los tianguis
   function alLlegarMapaBase() {
     if (!map) return;
-    baseLayer.redraw();
+    baseLayer.redraw(); quizaZona();
     REDIBUJO.pins = true; REDIBUJO.resto = true; pedirRedibujo();
     if (state.selected) {
       renderSelectedMarker();
@@ -1235,8 +1280,10 @@
     if (!BASE.ready) return;
     const nw = map.options.crs.pointToLatLng(L.point(ox - 32, oy - 32), z);
     const se = map.options.crs.pointToLatLng(L.point(ox + 288, oy + 288), z);
-    const grid = z < 14 ? BASE.gridBajo : BASE.grid, sello = BASE.sello, marca = ++BASE.nSello, D = BASE.d;
     const feats = [];
+    for (const C of CAPAS) {
+    if (!C.ready) continue;
+    const grid = z < 14 ? C.gridBajo : C.grid, sello = C.sello, marca = ++C.nSello, D = C.d;
     for (let a = Math.floor(se.lat / CELL); a <= Math.floor(nw.lat / CELL); a++)
       for (let b = Math.floor(nw.lng / CELL); b <= Math.floor(se.lng / CELL); b++) {
         const arr = grid.get(a + ',' + b); if (!arr) continue;
@@ -1244,9 +1291,10 @@
           const id = arr[i]; if (sello[id] === marca) continue; sello[id] = marca;
           if (D.kind[id] === 0 ? z < BASE_STYLE.minZoom[D.cls[id]] : z < 11) continue;
           const q = id * 4; if (D.bbox[q + 2] < se.lat || D.bbox[q] > nw.lat || D.bbox[q + 3] < nw.lng || D.bbox[q + 1] > se.lng) continue;
-          feats.push(feat(id));
+          feats.push(featDe(C, id));
         }
       }
+    }
     // Dentro de un mosaico la proyección es casi lineal (error < 0.1 px desde zoom 10): evita sin/log por punto
     const kx = 256 * Math.pow(2, z) / 360, x0 = mercX(nw.lng, z) - ox;
     const y0 = mercY(nw.lat, z) - oy, ky = (mercY(se.lat, z) - oy - y0) / (se.lat - nw.lat);
@@ -1284,7 +1332,7 @@
     const seen = new Set();
     for (const f of [...roads].sort((a, b) => a.c - b.c)) {
       if (f.c > maxC || f.name < 0) continue;
-      const name = BASE.names[f.name]; if (!name || seen.has(name)) continue;
+      const name = f.ns; if (!name || seen.has(name)) continue;
       const p = f.pts; let best = null;
       for (let k = 0; k + 3 < p.length; k += 2) {
         const x1 = mercX(p[k + 1], z) - ox, y1 = mercY(p[k], z) - oy, x2 = mercX(p[k + 3], z) - ox, y2 = mercY(p[k + 2], z) - oy;
@@ -1398,7 +1446,7 @@
     if (innerWidth >= 1024) map.fitBounds(ciudadBounds(), { ...padMapa(16), animate: false });   // escritorio: la ciudad a la izquierda del panel
     L.control.zoom({ position: 'bottomleft' }).addTo(map);
     baseLayer = new BaseMap({ maxZoom: 19, updateWhenZooming: false,
-      attribution: 'Calles © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a> (ODbL) · Tianguis: <a href="https://datos.cdmx.gob.mx/" target="_blank" rel="noopener">ADIP CDMX</a>'
+      attribution: 'Calles © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores de OpenStreetMap</a> (ODbL) · Tianguis: <a href="https://datos.cdmx.gob.mx/" target="_blank" rel="noopener">ADIP CDMX</a> y aytos. de Neza, Texcoco y Tlalnepantla'
     }).addTo(map);
     bufferLayer = L.layerGroup().addTo(map);
     lineLayer = L.layerGroup().addTo(map);
@@ -1406,7 +1454,7 @@
     selLayer = L.layerGroup().addTo(map);
     initPlaces();
     map.on('zoomend', () => { REDIBUJO.pins = true; REDIBUJO.resto = true; pedirRedibujo(); });
-    map.on('moveend', () => { REDIBUJO.resto = true; pedirRedibujo(); });
+    map.on('moveend', () => { REDIBUJO.resto = true; pedirRedibujo(); quizaZona(); });
     map.on('click', deselect);
     return true;
   }
@@ -1449,8 +1497,8 @@
       if (!rec.lines || !matches(rec) || rec === state.selected || !b.contains([rec.sede.lat, rec.sede.lng])) continue;
       const hex = recHex(rec);
       for (const line of rec.lines) {
-        L.polyline(line, { renderer: canvas, color: '#2B2118', weight: w + 3, opacity: .35, lineCap: 'round', interactive: false }).addTo(lineLayer);
-        const pl = L.polyline(line, { renderer: canvas, color: hex, weight: w, opacity: .95, lineCap: 'round', bubblingMouseEvents: false }).addTo(lineLayer);
+        if (!rec.aprox) L.polyline(line, { renderer: canvas, color: '#2B2118', weight: w + 3, opacity: .35, lineCap: 'round', interactive: false }).addTo(lineLayer);
+        const pl = L.polyline(line, { renderer: canvas, color: hex, weight: w, opacity: .95, lineCap: 'round', dashArray: rec.aprox ? `${w} ${w * 1.6}` : null, bubblingMouseEvents: false }).addTo(lineLayer);
         pl.on('click', () => selectRec(rec));
         if (CON_CURSOR) pl.bindTooltip(escapeHtml(`${rec.nombre} · ${diasTexto(rec)}`), { sticky: true });
       }
@@ -1487,7 +1535,7 @@
     const hex = dayColor(rec);
     if (rec.lines) for (const line of rec.lines) {
       L.polyline(line, { renderer: canvas, color: '#2B2118', weight: 14, opacity: .55, lineCap: 'round', interactive: false }).addTo(selLayer);
-      L.polyline(line, { renderer: canvas, color: hex, weight: 9, opacity: 1, lineCap: 'round', interactive: false }).addTo(selLayer);
+      L.polyline(line, { renderer: canvas, color: hex, weight: 9, opacity: 1, lineCap: 'round', dashArray: rec.aprox ? '9 14' : null, interactive: false }).addTo(selLayer);
     }
     const label = rec.dias.length === 1 ? rec.dias[0].short : rec.dias.length;
     selMarker = L.marker([rec.sede.lat, rec.sede.lng], {
@@ -1500,6 +1548,8 @@
   function tramoTexto(rec) {
     const calles = rec.tn ? escapeHtml(rec.tn.join(', ')) : '';
     if (rec.tq === 'dibujo') return '✏️ Recorrido dibujado por la comunidad.';
+    if (EDOMEX_ID.test(rec.id) && rec.aprox) return `〰️ <strong>Ubicación aproximada</strong>${rec.lines ? ' (línea punteada)' : ''}: el Ayuntamiento no da el tramo exacto. ¿Lo conoces? Ayúdanos con “Envía una corrección”.`;
+    if (EDOMEX_ID.test(rec.id)) return `✅ Trazado sobre las calles que indica el Ayuntamiento de ${escapeHtml(titleCase(rec.alcaldia))}.`;
     if (rec.tq === 'tramo') return `✅ Trazado sobre <strong>${calles}</strong>, entre sus calles de cruce.`;
     if (rec.tq === 'radio') return `〰️ Trazado aproximado sobre <strong>${calles}</strong>: no ubiqué los cruces, así que se marca la calle dentro del radio de puestos.`;
     if (rec.fuente === 'comunidad') return '📍 Punto marcado en el mapa por quien reportó el tianguis.';
@@ -1518,7 +1568,7 @@
   function fillAlcaldias() {
     const sel = $('alcaldiaSelect'); const cur = sel.value || 'TODAS';
     const opts = [`<option value="TODAS">Todas las alcaldías (${fmt(RECS.length)})</option>`];
-    for (const a of ADIP.alcaldias) opts.push(`<option value="${escapeHtml(a)}">${escapeHtml(titleCase(a))} (${RECS.filter(r => r.alcaldia === a).length})</option>`);
+    for (const a of ADIP.alcaldias) opts.push(`<option value="${escapeHtml(a)}">${escapeHtml(titleCase(a))}${EDOMEX_ALC.has(a) ? ' (Edomex)' : ''} (${RECS.filter(r => r.alcaldia === a).length})</option>`);
     sel.innerHTML = opts.join(''); sel.value = cur;
   }
 
@@ -1717,9 +1767,9 @@
           ? `<p class="fuente-com">📣 <strong>Datos de la comunidad, no de la ADIP.</strong> Lo reportó <strong>${escapeHtml(rec.alias || 'una persona registrada')}</strong> y lo revisó el equipo de Hoy toca tianguis.</p>
              <p style="margin-top:8px"><span class="label">Ubicación reportada:</span> ${escapeHtml(rec.ubicacion)}</p>
              ${rec.comentario ? `<p class="tip" style="margin:6px 0 0">“${escapeHtml(rec.comentario)}”</p>` : ''}`
-          : `<p><span class="label">Tramo oficial (ADIP):</span> ${escapeHtml(rec.ubicacion)}</p>`}
+          : `<p><span class="label">Tramo oficial (${EDOMEX_ID.test(rec.id) ? 'Ayuntamiento de ' + titleCase(rec.alcaldia) : 'ADIP'}):</span> ${escapeHtml(rec.ubicacion)}</p>`}
         <div class="facts">
-          <span>🕒 <strong>${escapeHtml(rec.horario)}</strong> h</span>
+          ${rec.horario ? `<span>🕒 <strong>${escapeHtml(rec.horario)}</strong> h${/^tla-/.test(rec.id) ? ' (por confirmar)' : ''}</span>` : ''}
           <span>⛺ ${ofer}</span>
           ${rec.giro ? `<span>🏷️ Giro: ${escapeHtml(titleCase(rec.giro))}</span>` : ''}
         </div>
@@ -2406,7 +2456,7 @@
       // Sin texto: el directorio de siempre, con los filtros del mapa
       const all = filteredRecs();
       if (state.near) all.sort((a, c) => distKm(state.near, a.sede) - distKm(state.near, c.sede));
-      $('dirSub').textContent = hayFiltros() ? `${fmt(all.length)} tianguis · ${textoFiltros()}` : `${fmt(all.length)} tianguis en toda la CDMX`;
+      $('dirSub').textContent = hayFiltros() ? `${fmt(all.length)} tianguis · ${textoFiltros()}` : `${fmt(all.length)} tianguis en todo el mapa`;
       const ayuda = `<li class="dir-ayuda">Escribe el nombre, la colonia, una calle, la alcaldía o el día. Busca en toda la ciudad aunque tengas filtros.<br>
         <button type="button" class="chip" data-busca="Tepito">Tepito</button><button type="button" class="chip" data-busca="domingo Coyoacán">domingo Coyoacán</button><button type="button" class="chip" data-busca="av Tláhuac">av Tláhuac</button></li>`;
       $('directoryList').innerHTML = ayuda + all.slice(0, LIMIT).map(r => dirItem(r)).join('')
@@ -2422,7 +2472,7 @@
     const enFiltros = r => sinDia ? inArea(r) && (!state.conRec || r.nhz > 0) : matches(r);
     const dentro = filtros ? hits.filter(h => enFiltros(h.r)) : hits;
     const fuera = filtros ? hits.filter(h => !enFiltros(h.r)) : [];
-    $('dirSub').textContent = hits.length ? `${fmt(hits.length)} ${hits.length === 1 ? 'tianguis encontrado' : 'tianguis encontrados'} en toda la CDMX` : 'Sin resultados';
+    $('dirSub').textContent = hits.length ? `${fmt(hits.length)} ${hits.length === 1 ? 'tianguis encontrado' : 'tianguis encontrados'} en todo el mapa` : 'Sin resultados';
     let html = '';
     if (filtros && dentro.length) html += `<li class="dir-sec">Con tus filtros: ${escapeHtml(textoFiltros(sinDia))}</li>`;
     html += dentro.slice(0, LIMIT).map(h => dirItem(h.r, b.marcas)).join('');
@@ -3588,7 +3638,7 @@
 
   /* ---------- Recorrido de bienvenida (celular, primera visita) ---------- */
   const TOUR_PASOS = [
-    { t: '¡Bienvenido a Hoy toca tianguis!', d: 'El mapa de los más de 1,300 tianguis de la CDMX. Te enseño lo básico en medio minuto.' },
+    { t: '¡Bienvenido a Hoy toca tianguis!', d: 'El mapa de los más de 1,400 tianguis de la CDMX y el Edomex. Te enseño lo básico en medio minuto.' },
     { sel: '.days', t: '¿Qué día vas?', d: 'Desliza esta barra para elegir el día: el mapa muestra solo los tianguis que se ponen ese día. También puedes elegir alcaldía o ver solo los ⭐ Recomendados.' },
     { sel: '#btnCerca', t: 'Cerca de ti', d: 'Toca aquí para ver los tianguis de hoy a menos de 5 km de donde estás.' },
     { sel: '#btnBuscar', t: 'Busca tu tianguis', d: 'Escribe el nombre, la colonia, una calle o el día. Busca en toda la ciudad aunque tengas filtros puestos.' },
