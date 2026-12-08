@@ -22,6 +22,7 @@ Cada cambio que llega a `main` se publica automáticamente.
 - En "Envía una corrección" ya se puede corregir qué se vende (giro), y al reportar un tianguis hay más opciones de giro.
 - El tianguis de Av. José Clemente Orozco en la col. José López Portillo (Iztapalapa) ahora se llama como todo mundo le dice: **Las Torres**. El buscador lo encuentra con los dos nombres y las direcciones viejas redirigen a las nuevas.
 - **"Para pensar cosas" ya es abierto:** se quitó la contraseña, así que cada pieza se puede compartir con su propio link y ya aparece en Google (sitemap, descripción y dirección canónica).
+- **Nueva pieza en "Para pensar cosas": "De qué tamaño es tu tianguis"** (`pensar/tamano.html`). Es una gráfica de enjambre con los 1,312 tianguis según sus puestos, por alcaldía y día; se puede filtrar por día y tocar cada punto. La mitad tiene menos de 87 puestos y 20 gigantes juntan el 22%. Hecha con RAWGraphs.
 
 ### 2.24
 

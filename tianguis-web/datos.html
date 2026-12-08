@@ -23,11 +23,11 @@
 /* Tablero: cada ficha se lee como una nota. Dicho (cintillo) → título → cifra de apoyo → leer. El mapa de la pieza asoma por el borde */
 :root{--bg:#FBF7F0;--card:#F3ECE0;--card2:#EDE3D3;--ink:#2B2118;--mut:#6E6152;--barro:#C85A32;--tal:#1D5B79;--hoja:#3A6B4C;--maiz:#B97F12;--line:#E2D7C6;
 --serif:"Fraunces",Georgia,serif;--sans:"Plus Jakarta Sans",system-ui,sans-serif;
---th-km2:url(pensar/img/th/km2-light.png);--th-comercio:url(pensar/img/th/comercio-light.png);--th-nse:url(pensar/img/th/nse-light.png);--th-desiertos:url(pensar/img/th/desiertos-light.png);--th-calle:url(pensar/img/th/calle-light.png);--th-quejas:url(pensar/img/th/calle-quejas-light.png);--th-altitud:url(pensar/img/th/altitud-light.png);--th-transporte:url(pensar/img/th/transporte-light.png);--th-inseguridad:url(pensar/img/th/inseguridad-light.png);--th-informal:url(pensar/img/th/informal-light.png)}
+--th-km2:url(pensar/img/th/km2-light.png);--th-comercio:url(pensar/img/th/comercio-light.png);--th-nse:url(pensar/img/th/nse-light.png);--th-desiertos:url(pensar/img/th/desiertos-light.png);--th-calle:url(pensar/img/th/calle-light.png);--th-quejas:url(pensar/img/th/calle-quejas-light.png);--th-altitud:url(pensar/img/th/altitud-light.png);--th-transporte:url(pensar/img/th/transporte-light.png);--th-inseguridad:url(pensar/img/th/inseguridad-light.png);--th-informal:url(pensar/img/th/informal-light.png);--th-tamano:url(pensar/img/th/tamano-light.png)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1712;--card:#27201A;--card2:#2F271F;--ink:#F1E8DA;--mut:#B3A591;--barro:#E07A50;--tal:#6FA6C4;--hoja:#6FA27F;--maiz:#E2B04F;--line:#3A3027;color-scheme:dark;
---th-km2:url(pensar/img/th/km2-dark.png);--th-comercio:url(pensar/img/th/comercio-dark.png);--th-nse:url(pensar/img/th/nse-dark.png);--th-desiertos:url(pensar/img/th/desiertos-dark.png);--th-calle:url(pensar/img/th/calle-dark.png);--th-quejas:url(pensar/img/th/calle-quejas-dark.png);--th-altitud:url(pensar/img/th/altitud-dark.png);--th-transporte:url(pensar/img/th/transporte-dark.png);--th-inseguridad:url(pensar/img/th/inseguridad-dark.png);--th-informal:url(pensar/img/th/informal-dark.png)}}
+--th-km2:url(pensar/img/th/km2-dark.png);--th-comercio:url(pensar/img/th/comercio-dark.png);--th-nse:url(pensar/img/th/nse-dark.png);--th-desiertos:url(pensar/img/th/desiertos-dark.png);--th-calle:url(pensar/img/th/calle-dark.png);--th-quejas:url(pensar/img/th/calle-quejas-dark.png);--th-altitud:url(pensar/img/th/altitud-dark.png);--th-transporte:url(pensar/img/th/transporte-dark.png);--th-inseguridad:url(pensar/img/th/inseguridad-dark.png);--th-informal:url(pensar/img/th/informal-dark.png);--th-tamano:url(pensar/img/th/tamano-dark.png)}}
 :root[data-theme="dark"]{--bg:#1C1712;--card:#27201A;--card2:#2F271F;--ink:#F1E8DA;--mut:#B3A591;--barro:#E07A50;--tal:#6FA6C4;--hoja:#6FA27F;--maiz:#E2B04F;--line:#3A3027;color-scheme:dark;
---th-km2:url(pensar/img/th/km2-dark.png);--th-comercio:url(pensar/img/th/comercio-dark.png);--th-nse:url(pensar/img/th/nse-dark.png);--th-desiertos:url(pensar/img/th/desiertos-dark.png);--th-calle:url(pensar/img/th/calle-dark.png);--th-quejas:url(pensar/img/th/calle-quejas-dark.png);--th-altitud:url(pensar/img/th/altitud-dark.png);--th-transporte:url(pensar/img/th/transporte-dark.png);--th-inseguridad:url(pensar/img/th/inseguridad-dark.png);--th-informal:url(pensar/img/th/informal-dark.png)}
+--th-km2:url(pensar/img/th/km2-dark.png);--th-comercio:url(pensar/img/th/comercio-dark.png);--th-nse:url(pensar/img/th/nse-dark.png);--th-desiertos:url(pensar/img/th/desiertos-dark.png);--th-calle:url(pensar/img/th/calle-dark.png);--th-quejas:url(pensar/img/th/calle-quejas-dark.png);--th-altitud:url(pensar/img/th/altitud-dark.png);--th-transporte:url(pensar/img/th/transporte-dark.png);--th-inseguridad:url(pensar/img/th/inseguridad-dark.png);--th-informal:url(pensar/img/th/informal-dark.png);--th-tamano:url(pensar/img/th/tamano-dark.png)}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
 .preview{background:var(--maiz);color:#2B2118;font:700 13px var(--sans);text-align:center;padding-block:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1180px;margin:0 auto;padding-block:24px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:36px}
@@ -67,6 +67,7 @@ h1{font:900 clamp(2.6rem,6.4vw,5.2rem)/.92 var(--serif);margin:0;letter-spacing:
 .t-com{grid-column:span 6;--acc:var(--barro);--th:var(--th-comercio)}
 .t-calle{grid-column:span 5;--acc:var(--maiz);--th:var(--th-calle)}
 .t-esp{grid-column:1/-1;--acc:var(--tal)}
+.t-tam{grid-column:1/-1;--acc:var(--maiz);--th:var(--th-tamano)}.t-tam::after{width:30%}.t-tam .body,.t-tam .top{max-width:62%}
 .t-alt{grid-column:span 6;--acc:var(--maiz);--th:var(--th-altitud)}
 .t-tra{grid-column:span 6;--acc:var(--tal);--th:var(--th-transporte)}
 .t-ins{grid-column:span 7;--acc:var(--barro);--th:var(--th-inseguridad)}
@@ -105,7 +106,8 @@ h1{font:900 clamp(2.6rem,6.4vw,5.2rem)/.92 var(--serif);margin:0;letter-spacing:
  .head{grid-template-columns:1fr}
  .tile,.t-nse{grid-column:1/-1;min-height:0}
  .tile::after{width:42%;opacity:.22}
- .body,.top,.t-qj .body,.t-qj .top,.t-esp .body,.t-esp .top,.t-esp h2{max-width:none}
+ .body,.top,.t-qj .body,.t-qj .top,.t-esp .body,.t-esp .top,.t-esp h2,.t-tam .body,.t-tam .top{max-width:none}
+ .t-tam::after{width:42%}
  .tile h2{max-width:16ch}
  .t-esp .sub{max-width:none}
  .sat{position:relative;z-index:0;width:auto;grid-template-rows:none;grid-template-columns:1fr 1fr;height:150px;margin:-24px -24px 0;order:-1}
@@ -218,6 +220,14 @@ h1{font:900 clamp(2.6rem,6.4vw,5.2rem)/.92 var(--serif);margin:0;letter-spacing:
 <h2>Más arriba, más chiquito</h2>
 <p class="sub">Tianguis cuesta arriba</p>
 <div class="body"><div class="num"><b>33<span class="vs">vs 9</span></b><span>vendedores por cada mil habitantes en la planicie del antiguo lago. Arriba de 2,600 metros, 9.</span></div></div>
+<p class="go">Leer el análisis<i>→</i></p>
+</a>
+
+<a class="tile t-tam" href="pensar/tamano.html">
+<div class="top"><span class="src">Tamaño · ADIP</span></div>
+<h2>Del puestito al gigante</h2>
+<p class="sub">De qué tamaño es tu tianguis</p>
+<div class="body"><div class="num"><b>87</b><span>puestos tiene el tianguis típico. Los 20 que pasan de mil, casi todos en Iztapalapa, juntan el 22% de todos los puestos.</span></div></div>
 <p class="go">Leer el análisis<i>→</i></p>
 </a>
 
