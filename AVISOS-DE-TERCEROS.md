@@ -521,6 +521,26 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
+## RAWGraphs (rawgraphs-core 1.0.0 y rawgraphs-charts 1.1.0)
+Licencia: Apache 2.0. Se usa al construir la página `pensar/tamano.html` para dibujar la gráfica de enjambre (beeswarm); el sitio publica solo la imagen SVG resultante. Usa D3 (licencia ISC, Copyright 2010-2026 Mike Bostock).
+
+```
+Copyright (c), 2013-2021 DensityDesign Lab, Calibro, INMAGIK
+<hello@rawgraphs.io>
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
+
 ## Tipografías Lilita One y Plus Jakarta Sans
 Licencia: SIL Open Font License 1.1
 
