@@ -406,6 +406,16 @@
     .guardar ol { margin: 0; padding-left: 20px; font-size: 13px; color: var(--tinta-suave); display: grid; gap: 4px; }
     .guardar .ico-share { display: inline-block; vertical-align: -3px; }
     @media (prefers-reduced-motion: reduce) { .guardar { transition: none; } }
+    .por-ubicar { position: fixed; left: 50%; top: calc(var(--header-h) + 10px); transform: translateX(-50%); z-index: 800; display: flex; align-items: center; gap: 2px; max-width: calc(100% - 32px); background: var(--papel); color: var(--tinta); border: 1px solid var(--borde); border-radius: 999px; box-shadow: var(--sombra); font-size: 13px; }
+    .por-ubicar[hidden] { display: none; }
+    .por-ubicar button { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; }
+    .por-ubicar .pu-abrir { padding: 7px 4px 7px 14px; text-align: left; line-height: 1.25; }
+    .por-ubicar .pu-abrir b { color: var(--barro-osc); }
+    .por-ubicar .pu-cerrar { padding: 7px 12px 7px 6px; opacity: .6; }
+    .pu-item { border-top: 1px solid var(--borde); padding: 12px 0; display: grid; gap: 4px; }
+    .pu-item:first-child { border-top: 0; }
+    .pu-item[data-foco="true"] { background: #FFF6E5; margin: 0 -10px; padding: 12px 10px; border-radius: 12px; }
+    .pu-item .btn { justify-self: start; margin-top: 4px; }
     .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); z-index: 1300; background: var(--tinta); color: var(--papel); padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; max-width: calc(100% - 32px); }
     .toast[data-show="true"] { opacity: 1; transform: translate(-50%, 0); }
     .form-error { color: #9B2C1F; font-weight: 700; font-size: 14px; min-height: 1em; margin: 0; }
@@ -760,6 +770,20 @@
   </form>
 
   <!-- MODAL: ACERCA DE -->
+  <div class="por-ubicar" id="porUbicar" hidden>
+    <button type="button" class="pu-abrir" data-action="pu-abrir"><span aria-hidden="true">🧩</span> <span id="puTexto"></span></button>
+    <button type="button" class="pu-cerrar" data-action="pu-cerrar" aria-label="Ahora no">✕</button>
+  </div>
+  <div class="overlay modal-wrap" id="modalPorUbicar" data-open="false">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="puTitle">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px">
+        <h3 class="serif" id="puTitle">Tianguis por ubicar</h3>
+        <button class="icon-btn" type="button" data-close="modalPorUbicar" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="small muted" id="puIntro" style="margin:4px 0 8px"></p>
+      <div id="puLista"></div>
+    </div>
+  </div>
   <div class="overlay modal-wrap" id="modalAcerca" data-open="false">
     <div class="modal acerca" role="dialog" aria-modal="true" aria-labelledby="acercaTitle">
       <picture class="portada"><source media="(min-width: 600px)" srcset="static/portada/portada-escritorio-960.webp 960w, static/portada/portada-escritorio-1600.webp 1600w" sizes="460px" width="1600" height="893" /><img src="static/portada/portada-celular-600.webp" srcset="static/portada/portada-celular-600.webp 600w, static/portada/portada-celular-900.webp 900w" sizes="100vw" width="900" height="1117" loading="lazy" decoding="async" alt="Letrero amarillo hecho a mano colgado entre lonas rosas de un tianguis: ¡Hoy toca tianguis! El mapa de tu tianguis." /></picture>
@@ -1484,7 +1508,7 @@
     selLayer = L.layerGroup().addTo(map);
     initPlaces();
     map.on('zoomend', () => { REDIBUJO.pins = true; REDIBUJO.resto = true; pedirRedibujo(); });
-    map.on('moveend', () => { REDIBUJO.resto = true; pedirRedibujo(); quizaZona(); });
+    map.on('moveend', () => { REDIBUJO.resto = true; pedirRedibujo(); quizaZona(); quizaPorUbicar(); });
     map.on('click', deselect);
     return true;
   }
@@ -3457,6 +3481,91 @@
     fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body }).catch(() => {});
   }
 
+  /* ---------- Tianguis por ubicar (2.26) ---------- */
+  // Filas que dieron los ayuntamientos y no pudimos ubicar: si el mapa está dentro de ese municipio, una tira discreta pide ayuda.
+  const POR_UBICAR = [{"municipios":{"ECATEPEC DE MORELOS":{"nombre":"Ecatepec de Morelos","caja":[19.4847,-99.1186,19.659,-98.9758],"centro":[19.5908,-99.0499],"poly":[[19.659,-99.0626],[19.6142,-99.04],[19.6154,-99.0249],[19.6266,-99.01],[19.64,-99.0176],[19.6455,-99.013],[19.6478,-99.0086],[19.6469,-99.0051],[19.6518,-99.0042],[19.6497,-98.9909],[19.6515,-98.9885],[19.6487,-98.9798],[19.6439,-98.9758],[19.6075,-98.9838],[19.5843,-98.9986],[19.5793,-98.9897],[19.5695,-98.9855],[19.5564,-98.9945],[19.5548,-99.0047],[19.5578,-99.0134],[19.4871,-99.0152],[19.4847,-99.0295],[19.5095,-99.0904],[19.5166,-99.0872],[19.522,-99.0907],[19.5295,-99.0802],[19.5375,-99.0885],[19.5485,-99.0921],[19.5522,-99.0912],[19.5601,-99.0987],[19.5623,-99.0964],[19.5672,-99.0995],[19.5685,-99.0974],[19.5712,-99.0985],[19.5733,-99.1129],[19.5845,-99.1186],[19.5908,-99.1179],[19.5892,-99.0883],[19.5972,-99.0865],[19.6004,-99.0922],[19.6102,-99.0894],[19.6193,-99.0824],[19.6364,-99.0743],[19.6571,-99.0725],[19.659,-99.0626]]},"CHALCO":{"nombre":"Chalco","caja":[19.1576,-98.9697,19.3188,-98.6829],"centro":[19.2461,-98.8452],"poly":[[19.3188,-98.7212],[19.3085,-98.699],[19.2648,-98.6829],[19.2548,-98.702],[19.2484,-98.7402],[19.2439,-98.7521],[19.2432,-98.7683],[19.2409,-98.7717],[19.2414,-98.788],[19.2369,-98.7878],[19.2375,-98.7766],[19.2347,-98.7763],[19.227,-98.783],[19.2229,-98.7832],[19.2204,-98.7795],[19.2151,-98.7911],[19.2212,-98.7906],[19.2223,-98.7939],[19.2147,-98.8016],[19.2172,-98.803],[19.2207,-98.7988],[19.2319,-98.7973],[19.2325,-98.8047],[19.2223,-98.8058],[19.2188,-98.8083],[19.2158,-98.8046],[19.2171,-98.8112],[19.212,-98.8093],[19.2106,-98.8194],[19.2051,-98.8218],[19.2107,-98.8332],[19.2148,-98.8317],[19.2216,-98.8365],[19.2244,-98.8349],[19.2381,-98.8506],[19.2421,-98.8585],[19.2469,-98.8599],[19.249,-98.874],[19.2446,-98.8758],[19.2388,-98.8738],[19.2395,-98.8766],[19.2374,-98.8779],[19.2212,-98.8814],[19.2279,-98.8864],[19.2291,-98.891],[19.2222,-98.8944],[19.2126,-98.8973],[19.2129,-98.8887],[19.1908,-98.8966],[19.1791,-98.906],[19.1809,-98.9109],[19.1767,-98.92],[19.1585,-98.9247],[19.1576,-98.9438],[19.1611,-98.9435],[19.1744,-98.9521],[19.1741,-98.9549],[19.187,-98.9664],[19.1999,-98.967],[19.2043,-98.9697],[19.2063,-98.9672],[19.2106,-98.9685],[19.2141,-98.9627],[19.2146,-98.9539],[19.2182,-98.9511],[19.2156,-98.9426],[19.2232,-98.9403],[19.225,-98.9458],[19.2468,-98.9226],[19.2497,-98.9314],[19.2582,-98.9353],[19.2813,-98.9115],[19.2878,-98.9164],[19.2902,-98.9104],[19.2883,-98.8798],[19.3037,-98.8748],[19.3005,-98.862],[19.3049,-98.8592],[19.3045,-98.853],[19.3009,-98.8534],[19.3014,-98.8475],[19.2893,-98.852],[19.2889,-98.8473],[19.2863,-98.8474],[19.2866,-98.84],[19.2885,-98.8351],[19.3009,-98.8245],[19.3014,-98.8175],[19.3074,-98.815],[19.3085,-98.8119],[19.3059,-98.8059],[19.3012,-98.8048],[19.2948,-98.8098],[19.2937,-98.8155],[19.2855,-98.8105],[19.288,-98.8019],[19.297,-98.7919],[19.301,-98.7819],[19.3124,-98.7655],[19.3121,-98.7505],[19.3164,-98.7432],[19.3159,-98.7258],[19.3188,-98.7212]]},"IXTAPALUCA":{"nombre":"Ixtapaluca","caja":[19.2469,-98.9539,19.4116,-98.6319],"centro":[19.3413,-98.789],"poly":[[19.4116,-98.7127],[19.4046,-98.6852],[19.4042,-98.674],[19.3971,-98.6571],[19.3827,-98.6581],[19.3694,-98.6541],[19.3644,-98.65],[19.3647,-98.6404],[19.3589,-98.6381],[19.3569,-98.6397],[19.3582,-98.6443],[19.352,-98.6445],[19.3493,-98.6549],[19.3517,-98.6606],[19.3248,-98.6635],[19.2639,-98.6319],[19.2585,-98.6484],[19.2469,-98.6619],[19.2536,-98.674],[19.2674,-98.685],[19.3085,-98.699],[19.3192,-98.7221],[19.3159,-98.7258],[19.3164,-98.7432],[19.3121,-98.7505],[19.3124,-98.7655],[19.301,-98.7819],[19.297,-98.7919],[19.288,-98.8019],[19.2855,-98.8105],[19.2937,-98.8155],[19.2948,-98.8098],[19.3012,-98.8048],[19.3059,-98.8059],[19.3084,-98.8127],[19.3014,-98.8175],[19.3025,-98.8216],[19.2969,-98.8295],[19.2876,-98.8362],[19.2863,-98.8472],[19.2889,-98.8473],[19.2893,-98.852],[19.3014,-98.8475],[19.3009,-98.8534],[19.3045,-98.853],[19.3049,-98.8597],[19.3005,-98.862],[19.3037,-98.8748],[19.2883,-98.8798],[19.291,-98.9185],[19.3295,-98.9539],[19.3332,-98.952],[19.34,-98.9398],[19.3409,-98.9319],[19.3455,-98.9266],[19.3463,-98.9183],[19.3525,-98.916],[19.3582,-98.9103],[19.355,-98.9032],[19.3579,-98.8984],[19.364,-98.8928],[19.3677,-98.893],[19.3731,-98.8855],[19.3803,-98.8861],[19.3838,-98.8749],[19.391,-98.8747],[19.3866,-98.8531],[19.3943,-98.851],[19.4016,-98.834],[19.4041,-98.8115],[19.4001,-98.8109],[19.399,-98.8012],[19.4054,-98.7991],[19.4091,-98.7859],[19.4083,-98.7777],[19.4017,-98.7707],[19.3948,-98.7503],[19.3956,-98.7482],[19.403,-98.7469],[19.4005,-98.7391],[19.4003,-98.7256],[19.4116,-98.7127]]}},"lista":[{"id":"eca-p235","mun":"ECATEPEC DE MORELOS","dias":["Lunes"],"desde":"06:00","hasta":"18:00","ofer":0,"nombre":"La Cantera","colonia":"La Cantera","ubic":"Av. de los Pinos, desde la esquina con Av. Toluca (unos 90 m)","calle":"Av. de los Pinos","entre1":"Av. Toluca"},{"id":"eca-p239","mun":"ECATEPEC DE MORELOS","dias":["Viernes"],"desde":"06:00","hasta":"18:00","ofer":0,"nombre":"Benito Juárez 3a. Sección","colonia":"Benito Juárez 3a. Sección","ubic":"Calle Ignacio Manuel Altamirano","calle":"Ignacio Manuel Altamirano"},{"id":"cha-p51","mun":"CHALCO","dias":["Domingo"],"desde":"06:00","hasta":"17:00","ofer":0,"nombre":"San Juan de Dios","colonia":"San Juan de Dios","ubic":"C. Cafetales a C. Fresno y Olmo, y C. Cafetales a C. Halcón","calle":"Cafetales","entre1":"Fresno","entre2":"Halcón"},{"id":"ixt-p9","mun":"IXTAPALUCA","dias":["Martes"],"desde":"06:00","hasta":"18:00","ofer":5,"nombre":"Palmas","colonia":"Palmas","ubic":"Ferrocarril del Norte","calle":"Ferrocarril del Norte"},{"id":"ixt-p23","mun":"IXTAPALUCA","dias":["Jueves"],"desde":"06:00","hasta":"18:00","ofer":65,"nombre":"Explanada El Reloj","colonia":"Jesús María","ubic":"Explanada El Reloj, Jesús María","calle":"Explanada El Reloj"},{"id":"ixt-p58","mun":"IXTAPALUCA","dias":["Viernes"],"desde":"06:00","hasta":"18:00","ofer":500,"nombre":"Loma Bonita","colonia":"Loma Bonita","ubic":"Miguel Hidalgo entre Álvaro Obregón y Cuauhtémoc","calle":"Miguel Hidalgo","entre1":"Álvaro Obregón","entre2":"Cuauhtémoc"}]}][0] || { municipios: {}, lista: [] };   // build.py pone aquí por_ubicar.json
+  const PU = { visto: new Set(), timer: 0, mun: null };
+  function puDentro(la, lo, poly) {
+    let d = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [ai, oi] = poly[i], [aj, oj] = poly[j];
+      if ((oi > lo) !== (oj > lo) && la < ai + (lo - oi) * (aj - ai) / (oj - oi)) d = !d;
+    }
+    return d;
+  }
+  function puMunDe(la, lo) {
+    for (const [k, m] of Object.entries(POR_UBICAR.municipios))
+      if (la >= m.caja[0] && la <= m.caja[2] && lo >= m.caja[1] && lo <= m.caja[3] && puDentro(la, lo, m.poly)) return k;
+    return null;
+  }
+  const puDe = k => POR_UBICAR.lista.filter(p => p.mun === k);
+  function puCallado(k) { try { return Date.now() - (+localStorage.getItem('htt:porubicar:' + k) || 0) < 14 * 864e5; } catch (e) { return false; } }
+  function puTira(k) {
+    PU.mun = k; const el = $('porUbicar'); if (!el) return;
+    if (!k) { el.hidden = true; return; }
+    const n = puDe(k).length, nom = POR_UBICAR.municipios[k].nombre;
+    $('puTexto').innerHTML = `${n === 1 ? 'Un tianguis' : n + ' tianguis'} de ${escapeHtml(nom)} sin ubicar. <b>¿${n === 1 ? 'Lo' : 'Los'} conoces?</b>`;
+    el.hidden = false;
+  }
+  function quizaPorUbicar() {
+    clearTimeout(PU.timer);
+    PU.timer = setTimeout(() => {
+      if (!map || !POR_UBICAR.lista.length) return;
+      const c = state.near || (map.getZoom() >= 13 ? map.getCenter() : null), k = c ? puMunDe(c.lat, c.lng) : null;   // "cerca de mí" o ya de cerca
+      if (k !== PU.mun && PU.mun) puTira(null);
+      if (!k || PU.visto.has(k) || puCallado(k)) return;
+      try { if (localStorage.getItem('htt:tour') !== 'visto') return; } catch (e) {}
+      if (document.querySelector('.overlay[data-open="true"]')) return;
+      PU.visto.add(k); puTira(k);
+    }, 1500);
+  }
+  function puAbrirLista(k, foco) {
+    const ps = puDe(k), nom = POR_UBICAR.municipios[k].nombre;
+    $('puTitle').textContent = `Tianguis por ubicar en ${nom}`;
+    $('puIntro').textContent = `El Ayuntamiento de ${nom} nos dio ${ps.length === 1 ? 'este tianguis' : 'estos tianguis'}, pero con su descripción no pudimos encontrar la calle. Si sabes dónde se ${ps.length === 1 ? 'pone, márcalo en el mapa y lo agregamos' : 'ponen, márcalos en el mapa y los agregamos'}.`;
+    $('puLista').innerHTML = ps.map(p => `<div class="pu-item" data-foco="${p.id === foco}">
+        <strong>${escapeHtml(p.nombre)}</strong>
+        <span class="small">${escapeHtml(p.dias.join(', '))}${p.desde ? ` · ${p.desde}–${p.hasta} h` : ''}${p.ofer ? ` · ${p.ofer} puestos` : ''}</span>
+        <span class="small muted">Dice el oficio: “${escapeHtml(p.ubic)}”${p.colonia && p.colonia !== p.nombre ? `, col. ${escapeHtml(p.colonia)}` : ''}</span>
+        <button type="button" class="btn btn-primario" data-action="pu-reportar" data-id="${p.id}">📍 Yo sé dónde es</button></div>`).join('');
+    $('porUbicar').hidden = true;
+    openOverlay('modalPorUbicar', '[data-action="pu-reportar"]');
+  }
+  function puReportar(id) {
+    const p = POR_UBICAR.lista.find(x => x.id === id); if (!p) return;
+    closeOverlay('modalPorUbicar');
+    openReporte();
+    setTimeout(() => {
+      if ($('modalReporte').dataset.open !== 'true') return;                  // pidió entrar primero
+      const pon = (el, v) => { if ($(el) && v) $(el).value = v; };
+      pon('repNombre', 'Tianguis ' + p.nombre); pon('repCalle', p.calle); pon('repEntre1', p.entre1); pon('repEntre2', p.entre2);
+      pon('repAlcaldia', p.mun); pon('repColonia', p.colonia); pon('repDesde', p.desde); pon('repHasta', p.hasta);
+      document.querySelectorAll('input[name="repDia"]').forEach(el => { el.checked = p.dias.includes(DAYS[+el.value].label); });
+      pon('repComentario', `[Por ubicar ${p.id}] El oficio dice: ${p.ubic}`);
+      setRepModo('trazo');
+    }, 120);
+  }
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-action^="pu-"]'); if (!t) return;
+    const a = t.dataset.action;
+    if (a === 'pu-abrir' && PU.mun) puAbrirLista(PU.mun);
+    else if (a === 'pu-cerrar') { try { localStorage.setItem('htt:porubicar:' + PU.mun, Date.now()); } catch (err) {} puTira(null); }
+    else if (a === 'pu-reportar') puReportar(t.dataset.id);
+  });
+  // Liga directa desde la página del municipio: /#ubicar=<id>
+  (function puDesdeLiga() {
+    const m = location.hash.match(/^#ubicar=([\w-]+)/), p = m && POR_UBICAR.lista.find(x => x.id === m[1]);
+    if (!p) return;
+    let n = 0;
+    const listo = setInterval(() => {
+      if (++n > 60) return clearInterval(listo);
+      if (!map || !window.L) return;
+      clearInterval(listo);
+      PU.visto.add(p.mun);
+      setTimeout(() => { map.setView(POR_UBICAR.municipios[p.mun].centro, 14, { animate: false }); puAbrirLista(p.mun, p.id); }, 1200);
+    }, 250);
+  })();
+
   /* ---------- Eventos ---------- */
   /* ---------- Vista inicial, deselección y ubicación ---------- */
   const HOME_VIEW = { center: [19.39, -99.13], zoom: 11 };
@@ -3665,10 +3774,10 @@
     $('formReporte').addEventListener('submit', enviarReporte);
     $('formCorreccion').addEventListener('submit', enviarCorreccion);
     $('formCorreccion').addEventListener('change', e => { $('corError').textContent = ''; if (e.target.name === 'corCampo') syncCorCampos(); });
-    ['listDrawer', 'modalHallazgo', 'modalCuenta', 'modalAcerca', 'modalReporte', 'modalUltimas', 'modalCorreccion'].forEach(id => $(id).addEventListener('click', e => { if (e.target === $(id)) closeOverlay(id); }));
+    ['listDrawer', 'modalHallazgo', 'modalCuenta', 'modalAcerca', 'modalReporte', 'modalPorUbicar', 'modalUltimas', 'modalCorreccion'].forEach(id => $(id).addEventListener('click', e => { if (e.target === $(id)) closeOverlay(id); }));
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') ['modalFoto', 'modalFotoTianguis', 'modalPensar', 'modalCuenta', 'modalHallazgo', 'modalReporte', 'modalAcerca', 'modalUltimas', 'modalCorreccion', 'modalRevisar', 'listDrawer'].forEach(id => { if ($(id).dataset.open === 'true') closeOverlay(id); });
-      ['modalFoto', 'modalFotoTianguis', 'modalPensar', 'modalCuenta', 'modalHallazgo', 'modalReporte', 'modalAcerca', 'modalUltimas', 'modalCorreccion', 'modalRevisar', 'listDrawer'].forEach(id => trapFocus(e, id));
+      if (e.key === 'Escape') ['modalFoto', 'modalFotoTianguis', 'modalPensar', 'modalCuenta', 'modalHallazgo', 'modalReporte', 'modalPorUbicar', 'modalAcerca', 'modalUltimas', 'modalCorreccion', 'modalRevisar', 'listDrawer'].forEach(id => { if ($(id).dataset.open === 'true') closeOverlay(id); });
+      ['modalFoto', 'modalFotoTianguis', 'modalPensar', 'modalCuenta', 'modalHallazgo', 'modalReporte', 'modalPorUbicar', 'modalAcerca', 'modalUltimas', 'modalCorreccion', 'modalRevisar', 'listDrawer'].forEach(id => trapFocus(e, id));
     });
     const syncHeader = () => { document.documentElement.style.setProperty('--header-h', $('top').offsetHeight + 'px'); if (map) map.invalidateSize(); };
     if (window.ResizeObserver) new ResizeObserver(syncHeader).observe($('top'));
