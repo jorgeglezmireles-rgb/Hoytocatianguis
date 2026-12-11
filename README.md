@@ -14,7 +14,9 @@ Cada cambio que llega a `main` se publica automáticamente.
 
 ### 2.25
 
-- **Encabezado más limpio:** arriba solo dice cuántos tianguis hay ("1,494 tianguis y contando"); las fuentes completas (ADIP, solicitudes de transparencia por municipio y comunidad) siguen en "Acerca de".
+- **Tres municipios más del Estado de México: Ecatepec, Chalco e Ixtapaluca.** Suman 287 tianguis: Ecatepec de Morelos (190, SAIMEX 00889/ECATEPEC/IP/2026), Ixtapaluca (52, SAIMEX 00184/IXTAPALU/IP/2026) y Chalco (45, padrón que dio el Ayuntamiento por SAIMEX). Los ayuntamientos dieron calle y cruces pero no coordenadas: los tramos se ubicaron con las calles de OpenStreetMap y del Marco Geoestadístico 2024 del INEGI. Donde se encontraron los dos cruces el tramo va completo; donde no, va punteado (aproximado) para que la comunidad lo corrija. Las filas que no se pudieron ubicar quedan fuera por ahora.
+- El mapa de la zona metropolitana ahora trae también las calles que cruzan el borde del mapa de la CDMX (≈7% de las calles de Ecatepec, sobre todo en el norte, y partes de Tlalnepantla).
+- **Encabezado más limpio:** arriba solo dice cuántos tianguis hay ("1,782 tianguis y contando"); las fuentes completas (ADIP, solicitudes de transparencia por municipio y comunidad) siguen en "Acerca de".
 - El buscador ahora es una lupita que no tapa los filtros.
 - El filtro de zona dice "CDMX y Edomex" y separa la lista en alcaldías de la Ciudad de México y municipios del Estado de México.
 - **Tianguis especializados:** nuevo botón "🏺 Especializados" junto a Recomendados con los de antigüedades y bazar, chácharas, arte y música (la Lagunilla, el Parque Ignacio Chávez, el Jardín del Arte, el Chopo…). El buscador también encuentra por giro ("antigüedades", "chácharas", "arte", "música").
