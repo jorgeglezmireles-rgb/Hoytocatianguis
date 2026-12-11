@@ -4,19 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>La calle que se presta · Para pensar cosas</title>
-<meta name="robots" content="noindex">
+<meta name="description" content="Cada semana, la Ciudad de México convierte unos 355 km de calle en tianguis. El domingo son 81 km: calles que dejan de ser para los coches y se vuelven…">
+<link rel="canonical" href="https://hoytocatianguis.com/pensar/calle.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<script>/* "Para pensar cosas" pide contraseña (candado sencillo, no es seguridad real) */
-(function(){var ok=false;try{ok=localStorage.getItem('dt:pensar')==='1'}catch(e){}if(!ok)document.documentElement.className+=' candado';})();</script>
-<style>.candado body>*:not(#candado):not(script):not(style):not(link){display:none!important}#candado{display:none}.candado #candado{display:flex}
-#candado{min-height:100dvh;align-items:center;justify-content:center;padding:16px;background:#FBF7F0;font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:#2B2118}
-#candado form{max-width:360px;width:100%;background:#FFF3D6;border:1px solid #EBD6AE;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
-#candado h1{margin:0;font:400 28px "Lilita One","Arial Rounded MT Bold",sans-serif}#candado input{font:inherit;padding:10px 12px;border:1px solid #EBD6AE;border-radius:10px;background:#fff}
-#candado button{font:inherit;font-weight:700;padding:10px 14px;border:0;border-radius:10px;background:#C8302A;color:#fff}#candado .err{color:#A8231C;font-size:14px;min-height:1em;margin:0}#candado a{color:#136BA0;font-size:14px}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
 <style>
@@ -85,13 +79,6 @@ td{padding:7px 6px;border-bottom:1px solid var(--line)}.n{text-align:right;font-
 </style>
 </head>
 <body>
-<div id="candado"><form id="candadoForm"><h1>💭 Para pensar cosas</h1><p style="margin:0;font-size:14px">Todavía está en pruebas: entra con la contraseña.</p>
-<label for="candadoClave" style="font-weight:700;font-size:14px">Contraseña</label><input id="candadoClave" type="password" autocomplete="current-password">
-<p class="err" id="candadoErr" role="alert"></p><button type="submit">Entrar</button><a href="/">← Volver al mapa</a></form></div>
-<script>document.getElementById('candadoForm').addEventListener('submit',async function(e){e.preventDefault();var v=document.getElementById('candadoClave').value.trim(),h='';
-try{var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));h=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,'0')}).join('')}catch(err){}
-if(h!=='72d446634e982321ec8dd45ab02ad32695eb399615d3123f0cd262407d1c0490'){document.getElementById('candadoErr').textContent='Esa no es. Inténtalo otra vez.';return}
-try{localStorage.setItem('dt:pensar','1')}catch(err){}document.documentElement.classList.remove('candado');window.scrollTo(0,0)});</script>
 <nav class="topnav"><a href="../datos.html">← Para pensar cosas</a><span class="small">Datos: ADIP CDMX y OpenStreetMap</span></nav>
 <main class="wrap">
 <header class="head">
@@ -129,7 +116,7 @@ try{localStorage.setItem('dt:pensar','1')}catch(err){}document.documentElement.c
 
 <section class="sec full">
 <div class="txt"><p class="kicker">4 · Los más largos</p><h2>Los diez tramos más largos que registra la ADIP</h2></div>
-<div class="tw"><table><thead><tr><th>Ubicación</th><th>Día</th><th class="n">Largo</th><th class="n">Oferentes</th></tr></thead><tbody><tr><td>Texcoco y francisco leyva entre domingo arellano y jose maria parra<span class="sub">Juan Escutia · Iztapalapa</span></td><td>Domingo</td><td class="n">2,082 m</td><td class="n">380</td></tr><tr><td>Av. jose clemente orozco entre av. tlahuac y canal de chalco; canal de chalco de josé clem<span class="sub">Jose Lopez Portillo · Iztapalapa</span></td><td>Domingo</td><td class="n">2,043 m</td><td class="n">6,000</td></tr><tr><td>Apatlaco entre la viga y troncoso<span class="sub">Apatlaco · Iztapalapa</span></td><td>Sábado</td><td class="n">1,251 m</td><td class="n">850</td></tr><tr><td>Apatlaco entre la viga y troncoso<span class="sub">Apatlaco · Iztapalapa</span></td><td>Domingo</td><td class="n">1,251 m</td><td class="n">850</td></tr><tr><td>Av. apatlaco entre av. la viga y chamisal<span class="sub">Apatlaco · Iztapalapa</span></td><td>Martes</td><td class="n">972 m</td><td class="n">125</td></tr><tr><td>Av. apatlaco entre av. la viga y chamisal<span class="sub">Apatlaco · Iztapalapa</span></td><td>Miércoles</td><td class="n">972 m</td><td class="n">125</td></tr><tr><td>Av. apatlaco entre av. la viga y chamisal<span class="sub">Apatlaco · Iztapalapa</span></td><td>Jueves</td><td class="n">972 m</td><td class="n">125</td></tr><tr><td>Av. apatlaco entre av. la viga y chamisal<span class="sub">Apatlaco · Iztapalapa</span></td><td>Viernes</td><td class="n">972 m</td><td class="n">125</td></tr><tr><td>Villa de ayala entre zacatecas y tixtla<span class="sub">San Felipe de Jesus · Gustavo A. Madero</span></td><td>Domingo</td><td class="n">967 m</td><td class="n">496</td></tr><tr><td>Tecnicos y manuales entre cine mexicano y canal de chalco<span class="sub">Lomas Estrella · Iztapalapa</span></td><td>Domingo</td><td class="n">946 m</td><td class="n">73</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>Ubicación</th><th>Día</th><th class="n">Largo</th><th class="n">Oferentes</th></tr></thead><tbody><tr><td>Texcoco y francisco leyva entre domingo arellano y jose maria parra<span class="sub">Juan Escutia · Iztapalapa</span></td><td>Domingo</td><td class="n">2,082 m</td><td class="n">380</td></tr><tr><td>Av. jose clemente orozco entre av. tlahuac y canal de chalco; canal de chalco de josé clem<span class="sub">Tianguis Las Torres · col. José López Portillo · Iztapalapa</span></td><td>Domingo</td><td class="n">2,043 m</td><td class="n">6,000</td></tr><tr><td>Apatlaco entre la viga y troncoso<span class="sub">Apatlaco · Iztapalapa</span></td><td>Sábado</td><td class="n">1,251 m</td><td class="n">850</td></tr><tr><td>Apatlaco entre la viga y troncoso<span class="sub">Apatlaco · Iztapalapa</span></td><td>Domingo</td><td class="n">1,251 m</td><td class="n">850</td></tr><tr><td>Av. apatlaco entre av. la viga y chamisal<span class="sub">Apatlaco · Iztapalapa</span></td><td>Martes</td><td class="n">972 m</td><td class="n">125</td></tr><tr><td>Av. apatlaco entre av. la viga y chamisal<span class="sub">Apatlaco · Iztapalapa</span></td><td>Miércoles</td><td class="n">972 m</td><td class="n">125</td></tr><tr><td>Av. apatlaco entre av. la viga y chamisal<span class="sub">Apatlaco · Iztapalapa</span></td><td>Jueves</td><td class="n">972 m</td><td class="n">125</td></tr><tr><td>Av. apatlaco entre av. la viga y chamisal<span class="sub">Apatlaco · Iztapalapa</span></td><td>Viernes</td><td class="n">972 m</td><td class="n">125</td></tr><tr><td>Villa de ayala entre zacatecas y tixtla<span class="sub">San Felipe de Jesus · Gustavo A. Madero</span></td><td>Domingo</td><td class="n">967 m</td><td class="n">496</td></tr><tr><td>Tecnicos y manuales entre cine mexicano y canal de chalco<span class="sub">Lomas Estrella · Iztapalapa</span></td><td>Domingo</td><td class="n">946 m</td><td class="n">73</td></tr></tbody></table></div>
 <p class="small">Solo tianguis cuya ubicación oficial dice entre qué calles va, para no depender de estimaciones.</p>
 </section>
 

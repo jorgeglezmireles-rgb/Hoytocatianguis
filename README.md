@@ -1,6 +1,6 @@
 # Hoy toca tianguis
 
-Versión actual: **2.24** (diciembre 2026).
+Versión actual: **2.25** (diciembre 2026).
 
 Mapa colaborativo de los tianguis de la Ciudad de México y su zona metropolitana: https://hoytocatianguis.com
 
@@ -11,6 +11,20 @@ Mapa colaborativo de los tianguis de la Ciudad de México y su zona metropolitan
 Cada cambio que llega a `main` se publica automáticamente.
 
 ## Novedades
+
+### 2.25
+
+- **Tres municipios más del Estado de México: Ecatepec, Chalco e Ixtapaluca.** Suman 287 tianguis: Ecatepec de Morelos (190, SAIMEX 00889/ECATEPEC/IP/2026), Ixtapaluca (52, SAIMEX 00184/IXTAPALU/IP/2026) y Chalco (45, padrón que dio el Ayuntamiento por SAIMEX). Los ayuntamientos dieron calle y cruces pero no coordenadas: los tramos se ubicaron con las calles de OpenStreetMap y del Marco Geoestadístico 2024 del INEGI. Donde se encontraron los dos cruces el tramo va completo; donde no, va punteado (aproximado) para que la comunidad lo corrija. Las filas que no se pudieron ubicar quedan fuera por ahora.
+- El mapa de la zona metropolitana ahora trae también las calles que cruzan el borde del mapa de la CDMX (≈7% de las calles de Ecatepec, sobre todo en el norte, y partes de Tlalnepantla).
+- **Encabezado más limpio:** arriba solo dice cuántos tianguis hay ("1,782 tianguis y contando"); las fuentes completas (ADIP, solicitudes de transparencia por municipio y comunidad) siguen en "Acerca de".
+- El buscador ahora es una lupita que no tapa los filtros.
+- El filtro de zona dice "CDMX y Edomex" y separa la lista en alcaldías de la Ciudad de México y municipios del Estado de México.
+- **Tianguis especializados:** nuevo botón "🏺 Especializados" junto a Recomendados con los de antigüedades y bazar, chácharas, arte y música (la Lagunilla, el Parque Ignacio Chávez, el Jardín del Arte, el Chopo…). El buscador también encuentra por giro ("antigüedades", "chácharas", "arte", "música").
+- **Llega el Tianguis Cultural del Chopo** (sábados, Calle Juan Aldama, col. Buenavista), con datos de Turismo CDMX: no venía en la base de la ADIP.
+- En "Envía una corrección" ya se puede corregir qué se vende (giro), y al reportar un tianguis hay más opciones de giro.
+- El tianguis de Av. José Clemente Orozco en la col. José López Portillo (Iztapalapa) ahora se llama como todo mundo le dice: **Las Torres**. El buscador lo encuentra con los dos nombres y las direcciones viejas redirigen a las nuevas.
+- **"Para pensar cosas" ya es abierto:** se quitó la contraseña, así que cada pieza se puede compartir con su propio link y ya aparece en Google (sitemap, descripción y dirección canónica).
+- **Nueva pieza en "Para pensar cosas": "De qué tamaño es tu tianguis"** (`pensar/tamano.html`). Es una gráfica de enjambre con los 1,312 tianguis según sus puestos, por alcaldía y día; se puede filtrar por día y tocar cada punto. La mitad tiene menos de 87 puestos y 20 gigantes juntan el 22%. Hecha con RAWGraphs.
 
 ### 2.24
 
